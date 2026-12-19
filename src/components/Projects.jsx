@@ -16,6 +16,18 @@ function ProjectResult({ result }) {
   );
 }
 
+// Optional short bullets; renders nothing when empty
+function ProjectHighlights({ items }) {
+  if (!items?.length) return null;
+  return (
+    <ul className="project-highlights">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
 function Projects() {
   return (
     <section id="projects" className="section" aria-labelledby="projects-title">
@@ -33,7 +45,8 @@ function Projects() {
               <p className="meta">{project.label}</p>
               <h3>{project.title}</h3>
               <ProjectResult result={project.result} />
-              <p className="project-desc">{project.description}</p>
+              <p className="project-desc">{project.summary}</p>
+              <ProjectHighlights items={project.highlights} />
               <ul className="tags" aria-label="Tech stack">
                 {project.tags.map((tag) => (
                   <li key={tag} className="tag">

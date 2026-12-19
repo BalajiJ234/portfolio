@@ -576,6 +576,10 @@
   border: 1px solid var(--border);
 }
 
+.tag-note {
+  color: var(--muted);
+}
+
 .tag-soon {
   background: transparent;
   color: var(--muted);
@@ -831,7 +835,31 @@
 
 .project-desc {
   color: var(--muted);
-  flex-grow: 1;
+}
+
+/* Small bullets with the same triangle marker as the experience list */
+.project-highlights {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.project-highlights li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.project-highlights li::before {
+  content: "▹";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* Tags sit at the bottom so equal-height cards line up */
+.project .tags {
+  margin-top: auto;
 }
 
 .project-link {

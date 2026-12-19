@@ -34,9 +34,10 @@ export const HERO = {
       ["role", "Application Support L2.5"],
       ["experience", "5+ years"],
       ["platform", "government digital services"],
-      ["monitoring", "Dynatrace · Kibana"],
-      ["data", "SQL · PL/SQL"],
-      ["learning", "Docker · CI/CD · Kubernetes"],
+      ["monitoring", "Dynatrace · Kibana · Grafana"],
+      ["data", "SQL · PL/SQL · Python"],
+      ["tooling", "Docker Compose · Git"],
+      ["learning", "CI/CD · Kubernetes"],
     ],
   },
 };
@@ -61,7 +62,7 @@ export const NAV_LINKS = [
 ].filter((link) => link.id !== "pipeline" || FEATURES.showPipeline);
 
 export const ABOUT =
-  "Application Support Engineer with 5+ years at Capgemini, currently providing L2.5 production support for TAMM, Abu Dhabi's government services platform. I resolve incidents end to end: root cause analysis with Kibana and Dynatrace, data fixes with SQL/PL-SQL, and coordination with development, API integration and network teams through change requests. I also build tools that remove manual work. Now growing into DevOps/SRE: CI/CD, containers, monitoring and cloud.";
+  "Application Support Engineer with 5+ years at Capgemini, currently providing L2.5 production support for TAMM, Abu Dhabi's government services platform. I resolve incidents end to end: root cause analysis with Kibana and Dynatrace, data fixes with SQL/PL-SQL, and coordination with development, API integration and network teams through change requests. I also build tools for my team: one cut service onboarding from about an hour to about 15 minutes, and another does incident impact analysis on log data. Now growing into DevOps/SRE: CI/CD, containers, monitoring and cloud.";
 
 export const EXPERIENCE = [
   {
@@ -83,6 +84,7 @@ export const EXPERIENCE = [
           "Resolve data issue tickets with SQL and PL/SQL.",
           "Guide and support the team onboarding new government services on Stage and Production; coordinate change tasks under change requests.",
           "Built and rolled out a Service Onboarding Automation tool that cut onboarding from 45–60 minutes to about 15 minutes per service; trained the team to use it.",
+          "Built an Incident Impact Analysis Tool (Python, FastAPI, DuckDB, Grafana) to find outages and hidden failures in large volumes of log data and to prepare post-incident impact reports.",
         ],
       },
       {
@@ -130,22 +132,44 @@ export const EXPERIENCE = [
 
 export const PROJECTS = [
   // result: optional { icon, text } line under the title (icon = lucide name
-  // mapped in Projects.jsx). Leave it out to render nothing.
+  // mapped in Projects.jsx). highlights: optional list of short bullets.
+  // Leave either out (or empty) to render nothing.
   {
     title: "Service Onboarding Automation",
     label: "work project",
     result: { icon: "Timer", text: "45–60 min → ~15 min per service" },
-    description:
-      "Onboarding a new service meant writing SQL by hand from an Excel kit, using Excel formulas: 45 to 60 minutes per service, and up to 1.5 hours for complex ones. I built a tool that reads the approved kit, validates it, and generates the database changes with rollback scripts. It now takes about 15 minutes (20 to 25 for complex services), and the L2 onboarding team uses it for every request.",
+    summary:
+      "Onboarding a new service meant writing SQL by hand from an Excel kit: 45 to 60 minutes per service, and up to 1.5 hours for complex ones. I built a tool that does it in about 15 minutes.",
+    highlights: [
+      "Reads the approved onboarding kit (Excel) and validates it.",
+      "Writes to Stage through approved requests.",
+      "Generates Production SQL with rollback scripts for the DB team to run under a change request.",
+      "Used by the L2 onboarding team for every request.",
+    ],
     tags: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Docker"],
   },
   {
     title: "Incident Impact Analysis Tool",
-    label: "built for my daily support work",
-    result: { icon: "FileBarChart", text: "Impact reports beyond Dynatrace's limits" },
-    description:
-      "Dynatrace has limits when an impact analysis covers a large set of logs. I built a tool that ingests the logs once and gives me a log viewer and an analytics view over the full set, with Grafana dashboards on top. I use it to prepare post-incident impact reports and share them with the team.",
-    tags: ["React", "Node.js", "Grafana"],
+    label: "work project",
+    result: { icon: "FileBarChart", text: "Post-incident impact reports" },
+    summary:
+      "A local web app for incident impact analysis on log data. I use it to prepare post-incident impact reports for the team.",
+    highlights: [
+      "Stays fast and light on memory by processing large volumes of data in chunks.",
+      "Detects outages and hidden failures (HTTP 200 with an error), and compares them with a normal period.",
+      "Produces Excel reports and Grafana dashboards generated from code.",
+      "Packaged with Docker Compose: backend, frontend and Grafana.",
+    ],
+    tags: [
+      "Python",
+      "FastAPI",
+      "DuckDB",
+      "Parquet",
+      "React",
+      "TypeScript",
+      "Grafana",
+      "Docker Compose",
+    ],
   },
   // Template for a future third project. Uncomment and fill in to show it.
   // link: optional URL; a "View project" link renders only when it is set.
@@ -153,7 +177,8 @@ export const PROJECTS = [
   //   title: "Service Status Monitor",
   //   label: "personal project · public",
   //   result: { icon: "Timer", text: "" },
-  //   description: "",
+  //   summary: "",
+  //   highlights: [],
   //   tags: [],
   //   link: "",
   // },
@@ -196,15 +221,35 @@ export const SKILLS = [
     level: "hands-on",
     title: "Data & Automation",
     proof:
-      "Fix production data issues with SQL and build tools that remove manual work.",
-    tags: ["SQL", "PL/SQL", "PostgreSQL", "React", "TypeScript", "Node.js / Express"],
+      "Fix production data issues with SQL and build tools that analyse logs and remove manual work.",
+    tags: [
+      "SQL",
+      "PL/SQL",
+      "PostgreSQL",
+      "SQL Server",
+      "DuckDB",
+      "Python",
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Node.js / Express",
+    ],
   },
   {
     icon: "Container",
-    level: "learning · in progress",
+    level: "hands-on · still learning",
     title: "DevOps & Cloud",
-    proof: "Building CI/CD, containers and monitoring on my own projects.",
-    tags: ["Linux", "Git", "Docker", "GitHub Actions", "Azure (AZ-900, AI-900)"],
+    proof:
+      "Package my tools with Docker Compose. Now learning CI/CD pipelines and Kubernetes.",
+    // A tag ending in "(learning)" renders that part in muted text (Skills.jsx)
+    tags: [
+      "Linux",
+      "Git",
+      "Docker",
+      "Docker Compose",
+      "GitHub Actions (learning)",
+      "Azure (AZ-900, AI-900)",
+    ],
   },
 ];
 

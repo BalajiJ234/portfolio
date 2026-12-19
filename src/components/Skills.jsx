@@ -21,6 +21,17 @@ function toneFor(level) {
   return "tone-learning";
 }
 
+// "GitHub Actions (learning)" → "GitHub Actions" + muted "(learning)"
+function SkillTag({ tag }) {
+  const match = tag.match(/^(.*\S)\s+(\(learning\))$/);
+  if (!match) return tag;
+  return (
+    <>
+      {match[1]} <span className="tag-note">{match[2]}</span>
+    </>
+  );
+}
+
 function Skills() {
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
@@ -44,7 +55,7 @@ function Skills() {
               <ul className="tags" aria-label={`${skill.title} tools`}>
                 {skill.tags.map((tag) => (
                   <li key={tag} className="tag tag-plain">
-                    {tag}
+                    <SkillTag tag={tag} />
                   </li>
                 ))}
               </ul>
