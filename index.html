@@ -1,10 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
+    <title>Balaji Janarthanan – Application Support Engineer</title>
+    <meta
+      name="description"
+      content="Balaji Janarthanan – Application Support Engineer in Abu Dhabi. Production support L2/L3, root cause analysis, monitoring and automation, growing into DevOps and SRE."
+    />
+    <link rel="canonical" href="https://balaji-dev.in/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0f14" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://balaji-dev.in/" />
+    <meta property="og:title" content="Balaji Janarthanan – Application Support Engineer" />
+    <meta
+      property="og:description"
+      content="Production support L2/L3, monitoring and automation. Growing into DevOps and SRE."
+    />
+
+    <!-- Set theme before first paint to avoid a flash of the wrong theme -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {
+          theme = null;
+        }
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        }
+        root.dataset.theme = theme;
+        root.classList.add("js");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
