@@ -3,16 +3,18 @@
 # GitHub Pages section): https://vite.dev/guide/static-deploy
 
 # The name shown in the Actions tab for every run of this workflow.
-name: Build and deploy to GitHub Pages
+name: Deploy release to GitHub Pages
 
 # When the workflow runs.
 on:
-  # Every push to main (including a merged pull request) deploys the site.
-  push:
-    branches: ['main']
+  # Publishing a release (for example v1.1.0) deploys the site.
+  # Merging to main alone does NOT deploy: I choose when to ship.
+  # The release's tag must match the github-pages environment rule (v*).
+  release:
+    types: [published]
 
   # Adds a "Run workflow" button in the Actions tab, so I can redeploy by hand
-  # without pushing a commit.
+  # (for example from main) without making a new release.
   workflow_dispatch:
 
 # What the automatic GITHUB_TOKEN may do in this workflow. Keep it minimal:
@@ -25,8 +27,8 @@ permissions:
   # deploy (no stored secret needed)
   id-token: write
 
-# Only one deployment at a time. If I push twice quickly, the older run is
-# cancelled so the newest commit is the one that goes live.
+# Only one deployment at a time. If two releases are published quickly, the
+# older run is cancelled so the newest one is what goes live.
 concurrency:
   group: 'pages'
   cancel-in-progress: true
@@ -44,9 +46,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Download the repository code onto the runner.
-      # Actions are pinned to a full commit SHA (version in the comment), so a
-      # changed or hijacked tag cannot swap in different code.
+      # Download the code at the release's tag (or the chosen branch for a
+      # manual run). Actions are pinned to a full commit SHA (version in the
+      # comment), so a changed or hijacked tag cannot swap in different code.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
