@@ -10,7 +10,13 @@
   --accent: #22d3ee;
   --accent-contrast: #0b0f14;
   --accent-soft: rgba(34, 211, 238, 0.12);
-  --ok: #22c55e;
+  /* secondary: only for gradients and glows, never text or buttons */
+  --violet: #a78bfa;
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --grid-line: rgba(230, 237, 243, 0.04);
+  --glow-strength: 14%;
   --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
@@ -26,7 +32,12 @@
   --accent: #0e7490;
   --accent-contrast: #ffffff;
   --accent-soft: rgba(14, 116, 144, 0.1);
-  --ok: #15803d;
+  --violet: #8b5cf6;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --grid-line: rgba(11, 15, 20, 0.05);
+  --glow-strength: 10%;
   --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
   color-scheme: light;
 }

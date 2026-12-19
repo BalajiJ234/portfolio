@@ -1,58 +1,136 @@
-const JOBS = [
-  {
-    company: "Capgemini",
-    role: "Consultant, Application L2.5 Support",
-    dates: "Apr 2021 – Present",
-    location: "Abu Dhabi, UAE",
-    client: "Client: TAMM, Department of Government Enablement (DGE), Abu Dhabi",
-    points: [
-      "Provide L2.5 application support for TAMM services, resolving incidents and keeping the platform stable.",
-      "Root cause analysis using Kibana, Dynatrace and code-level debugging; impact analysis on Dynatrace alerts.",
-      "Work with development, API integration and network teams to resolve integration issues.",
-      "Resolve data issue tickets with SQL and PL/SQL.",
-      "Guide and support the team onboarding new government services on Stage and Production; coordinate change tasks under change requests.",
-      "Built and rolled out a Service Onboarding Automation tool and trained the team to use it.",
-    ],
-  },
-  {
-    company: "Round's Edge Technologies",
-    role: "Front End Developer",
-    dates: "Sep 2020 – Feb 2021",
-    location: "Coimbatore, India",
-    client: "Client: Edenred (UAE)",
-    points: [
-      "Built front-end screens for a payroll management system using ReactJS, SASS, HTML5 and CSS3.",
-    ],
-  },
-];
+import { useState } from "react";
+import { Briefcase, CalendarDays, ChevronDown, MapPin } from "lucide-react";
+import { EXPERIENCE } from "../data/content";
+import { Icon, SectionLabel } from "./Icons";
+
+function Points({ points }) {
+  return (
+    <ul className="job-points">
+      {points.map((point) => (
+        <li key={point}>{point}</li>
+      ))}
+    </ul>
+  );
+}
+
+// Dates and (optional) location, each with its icon
+function When({ dates, location }) {
+  return (
+    <span className="meta when">
+      <span className="meta-item">
+        <Icon as={CalendarDays} size={14} />
+        {dates}
+      </span>
+      {location && (
+        <span className="meta-item">
+          <Icon as={MapPin} size={14} />
+          {location}
+        </span>
+      )}
+    </span>
+  );
+}
+
+// One company with several roles: each role is an accordion row
+function RoleProgression({ company, roles }) {
+  const [open, setOpen] = useState(() =>
+    roles.map((role) => Boolean(role.current)),
+  );
+  // rows playing their close animation (aria-expanded flips immediately)
+  const [closing, setClosing] = useState(() => roles.map(() => false));
+
+  const setAt = (setter, index, value) =>
+    setter((prev) => prev.map((v, i) => (i === index ? value : v)));
+
+  function toggle(index) {
+    if (!open[index]) {
+      setAt(setClosing, index, false);
+      setAt(setOpen, index, true);
+      return;
+    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setAt(setOpen, index, false);
+    } else {
+      setAt(setClosing, index, true); // panel hides on animation end
+    }
+  }
+
+  function onPanelAnimationEnd(index) {
+    if (closing[index]) {
+      setAt(setClosing, index, false);
+      setAt(setOpen, index, false);
+    }
+  }
+
+  const slug = company.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+  return (
+    <ol className="roles">
+      {roles.map((role, i) => {
+        const panelId = `${slug}-role-${i}`;
+        return (
+          <li key={role.title} className={`role${role.current ? " is-current" : ""}`}>
+            <h4>
+              <button
+                type="button"
+                className="role-toggle"
+                aria-expanded={open[i] && !closing[i]}
+                aria-controls={panelId}
+                onClick={() => toggle(i)}
+              >
+                <span className="role-text">
+                  <span className="role-title">{role.title}</span>
+                  <When dates={role.dates} location={role.location} />
+                </span>
+                <Icon as={ChevronDown} className="chevron" />
+              </button>
+            </h4>
+            <div
+              id={panelId}
+              className={`role-panel${closing[i] ? " is-closing" : ""}`}
+              hidden={!open[i]}
+              onAnimationEnd={() => onPanelAnimationEnd(i)}
+            >
+              <Points points={role.points} />
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 function Experience() {
   return (
     <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="container">
-        <p className="section-label reveal">// experience</p>
+        <SectionLabel icon={Briefcase} className="reveal">
+          experience
+        </SectionLabel>
         <h2 id="experience-title" className="section-title reveal">
           Experience
         </h2>
 
         <ol className="timeline">
-          {JOBS.map((job) => (
+          {EXPERIENCE.map((job) => (
             <li key={job.company} className="timeline-item reveal">
-              <article className="card">
+              <article className="card job">
                 <div className="job-head">
                   <h3>
-                    {job.company} <span className="job-role">— {job.role}</span>
+                    {job.company}
+                    {job.role && <span className="job-role"> — {job.role}</span>}
                   </h3>
-                  <p className="meta">
-                    {job.dates} · {job.location}
-                  </p>
+                  <When dates={job.dates} location={job.location} />
                 </div>
+                {job.summary && <p className="meta job-summary">{job.summary}</p>}
                 <p className="job-client">{job.client}</p>
-                <ul className="job-points">
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
+
+                {job.roles ? (
+                  <RoleProgression company={job.company} roles={job.roles} />
+                ) : (
+                  <Points points={job.points} />
+                )}
               </article>
             </li>
           ))}

@@ -23,5 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 
-# Private resume files (contain phone number)
+# Private resume files (personal copies, never commit)
 docs/
+
+# Environment files and secrets
+.env
+.env.*

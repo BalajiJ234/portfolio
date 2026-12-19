@@ -1,0 +1,8 @@
+# Clean section URLs (/about, /experience, ...) for the one-page site.
+# Serve index.html for the known section paths only; every other missing
+# path (and a missing /resume.pdf) still returns a real 404.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^(about|experience|projects|pipeline|skills|contact)/?$ index.html [L]
+</IfModule>

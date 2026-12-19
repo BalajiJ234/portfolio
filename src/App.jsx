@@ -8,6 +8,10 @@ import Projects from "./components/Projects";
 import Pipeline from "./components/Pipeline";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
+import BackToTop from "./components/BackToTop";
+import { FEATURES, SITE } from "./data/content";
+import { useSectionRouting } from "./hooks/useSectionRouting";
+import { useCardGlow } from "./hooks/useCardGlow";
 
 // Fade/slide sections in as they scroll into view
 function useReveal() {
@@ -39,6 +43,8 @@ function useReveal() {
 
 function App() {
   useReveal();
+  useSectionRouting();
+  useCardGlow();
 
   return (
     <>
@@ -51,16 +57,16 @@ function App() {
         <About />
         <Experience />
         <Projects />
-        <Pipeline />
+        {FEATURES.showPipeline && <Pipeline />}
         <Skills />
         <Contact />
       </main>
       <footer className="site-footer">
         <div className="container">
-          © {new Date().getFullYear()} Balaji Janarthanan · Built with React +
-          Vite
+          © {new Date().getFullYear()} {SITE.name} · Built with React + Vite
         </div>
       </footer>
+      <BackToTop />
     </>
   );
 }
