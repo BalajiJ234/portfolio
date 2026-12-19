@@ -1,0 +1,97 @@
+# Builds the portfolio and publishes it to GitHub Pages.
+# Based on the sample workflow in the Vite docs ("Deploying a Static Site",
+# GitHub Pages section): https://vite.dev/guide/static-deploy
+
+# The name shown in the Actions tab for every run of this workflow.
+name: Build and deploy to GitHub Pages
+
+# When the workflow runs.
+on:
+  # Every push to main (including a merged pull request) deploys the site.
+  push:
+    branches: ['main']
+
+  # Adds a "Run workflow" button in the Actions tab, so I can redeploy by hand
+  # without pushing a commit.
+  workflow_dispatch:
+
+# What the automatic GITHUB_TOKEN may do in this workflow. Keep it minimal:
+permissions:
+  # read the repository code (needed by checkout), nothing more
+  contents: read
+  # publish to GitHub Pages
+  pages: write
+  # get a short-lived OIDC token that proves to Pages this run is allowed to
+  # deploy (no stored secret needed)
+  id-token: write
+
+# Only one deployment at a time. If I push twice quickly, the older run is
+# cancelled so the newest commit is the one that goes live.
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  # One job does everything: build, then deploy. Enough for a static site.
+  deploy:
+    # The "github-pages" environment is what Pages deploys to. Its URL is the
+    # live site address, shown as a link on the run and in the repo sidebar.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    # A fresh Ubuntu virtual machine provided by GitHub for each run.
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download the repository code onto the runner.
+      # Actions are pinned to a full commit SHA (version in the comment), so a
+      # changed or hijacked tag cannot swap in different code.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Install Node.js (latest LTS) and cache npm downloads between runs,
+      # keyed on package-lock.json, so installs are faster.
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+          cache: 'npm'
+
+      # Clean install of the exact versions in package-lock.json.
+      # Fails if package.json and the lock file disagree.
+      - name: Install dependencies
+        run: npm ci
+
+      # Run ESLint. A lint error stops the run before anything is deployed.
+      - name: Lint
+        run: npm run lint
+
+      # Vite builds the production site into the dist/ folder.
+      # Files in public/ (CNAME, robots.txt, og.png) are copied into dist/ as is.
+      - name: Build
+        run: npm run build
+
+      # Fallback for my path-style nav links (/about, /projects).
+      # GitHub Pages only has index.html, so a refresh on /about would show
+      # GitHub's "not found" page. Pages serves 404.html for any unknown path,
+      # so a copy of index.html there loads the site and the app scrolls to the
+      # right section. (Those paths still return HTTP status 404.)
+      - name: Add 404.html fallback for page links
+        run: cp dist/index.html dist/404.html
+
+      # Reads the repository's Pages settings and prepares the deployment.
+      - name: Setup Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      # Packages the dist/ folder as the artifact that Pages will publish.
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: './dist'
+
+      # Publishes the uploaded artifact to GitHub Pages. The id "deployment"
+      # lets the environment URL above read this step's page_url output.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
