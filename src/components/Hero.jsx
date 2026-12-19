@@ -1,51 +1,164 @@
-import { DownloadIcon, LinkedInIcon, PinIcon } from "./Icons";
+import { useEffect, useState } from "react";
+import { Activity, ArrowRight, Bot, Download, SearchCode } from "lucide-react";
+import { HERO, SITE } from "../data/content";
+import { GitHubIcon, Icon, LinkedInIcon } from "./Icons";
 
-const LINKEDIN = "https://www.linkedin.com/in/balaji-janarthanan";
+const CHIP_ICONS = { Activity, SearchCode, Bot };
+
+// Show the resume button only if public/resume.pdf really exists
+function useResumeAvailable(href) {
+  const [available, setAvailable] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(href, { method: "HEAD", cache: "no-cache" })
+      .then((res) => {
+        const type = res.headers.get("content-type") || "";
+        if (!cancelled && res.status === 200 && type.includes("application/pdf")) {
+          setAvailable(true);
+        }
+      })
+      .catch(() => {
+        // offline or blocked – keep the button hidden
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [href]);
+
+  return available;
+}
+
+// Re-enable when uptime monitoring is live (not used yet: it would claim
+// monitoring that does not exist).
+export function StatusBadge() {
+  return (
+    <p className="status">
+      <span className="status-dot" aria-hidden="true"></span>
+      All systems operational
+    </p>
+  );
+}
+
+// Role + location pill (accent dot, no pulse: not an availability status)
+function RoleBadge() {
+  return (
+    <p className="status hero-in" style={{ "--i": 0 }}>
+      <span className="status-dot status-dot--accent" aria-hidden="true"></span>
+      {HERO.badge}
+    </p>
+  );
+}
+
+// Decorative terminal-style card: facts from content.js only
+function TerminalCard() {
+  const { title, lines } = HERO.terminal;
+  return (
+    <div className="terminal" aria-hidden="true">
+      <div className="terminal-bar">
+        <span className="terminal-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span className="terminal-title">{title}</span>
+      </div>
+      <dl className="terminal-body">
+        {lines.map(([key, value], i) => {
+          const isLast = i === lines.length - 1;
+          // keep the cursor glued to the last word so it never wraps alone
+          const cut = value.lastIndexOf(" ") + 1;
+          return (
+            <div key={key} className="terminal-line" style={{ "--l": i }}>
+              <dt>{key}:</dt>
+              <dd>
+                {isLast ? (
+                  <>
+                    {value.slice(0, cut)}
+                    <span className="nowrap">
+                      {value.slice(cut)}
+                      <span className="cursor"></span>
+                    </span>
+                  </>
+                ) : (
+                  value
+                )}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
+  );
+}
 
 function Hero() {
+  const resumeAvailable = useResumeAvailable(SITE.resume.href);
+
   return (
     <section className="hero" id="top" aria-labelledby="hero-name">
-      <div className="container">
-        <p className="status">
-          <span className="status-dot" aria-hidden="true"></span>
-          All systems operational
-        </p>
+      <div className="container hero-grid">
+        <div className="hero-main">
+          <RoleBadge />
 
-        <h1 id="hero-name">Balaji Janarthanan</h1>
+          <h1 id="hero-name" className="hero-in" style={{ "--i": 1 }}>
+            {SITE.name}
+          </h1>
+          <p className="hero-title hero-in" style={{ "--i": 2 }}>
+            {SITE.title}
+          </p>
+          <p className="hero-lede hero-in" style={{ "--i": 3 }}>
+            {SITE.lede}
+          </p>
 
-        <p className="hero-title">
-          Application Support Engineer | Production Support L2/L3 | Monitoring
-          &amp; Automation
-        </p>
+          <ul className="chips hero-in" style={{ "--i": 4 }} aria-label="Highlights">
+            {HERO.chips.map((chip) => (
+              <li key={chip.text} className="chip">
+                <Icon as={CHIP_ICONS[chip.icon]} size={16} />
+                {chip.text}
+              </li>
+            ))}
+          </ul>
 
-        <p className="hero-lede">
-          I keep production systems stable, find root causes fast, and automate
-          the manual work. Now growing into DevOps and SRE.
-        </p>
-
-        <p className="hero-location">
-          <PinIcon />
-          Abu Dhabi, UAE
-        </p>
-
-        <div className="hero-actions">
-          <a href="#projects" className="btn btn-primary">
-            View my work
-          </a>
-          <a href="/resume.pdf" className="btn">
-            <DownloadIcon />
-            Download resume
-          </a>
-          <a
-            href={LINKEDIN}
-            className="icon-btn"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn profile (opens in a new tab)"
-          >
-            <LinkedInIcon />
-          </a>
+          <div className="hero-actions hero-in" style={{ "--i": 5 }}>
+            <a href="/projects" className="btn btn-primary btn-arrow">
+              View my work
+              <Icon as={ArrowRight} />
+            </a>
+            {resumeAvailable && (
+              <a
+                href={SITE.resume.href}
+                download={SITE.resume.downloadName}
+                target="_blank"
+                rel="noopener"
+                className="btn"
+              >
+                <Icon as={Download} />
+                Download resume
+              </a>
+            )}
+            <a
+              href={SITE.linkedin}
+              className="icon-btn"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn profile (opens in a new tab)"
+            >
+              <LinkedInIcon />
+            </a>
+            <a
+              href={SITE.github}
+              className="icon-btn"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub profile (opens in a new tab)"
+            >
+              <GitHubIcon />
+            </a>
+          </div>
         </div>
+
+        <TerminalCard />
       </div>
     </section>
   );

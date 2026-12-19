@@ -24,10 +24,50 @@
 }
 
 .section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--accent);
   margin-bottom: 8px;
+}
+
+/* ---------- Icons ---------- */
+/* Muted by default, accent on hover/active. Inside buttons they follow the button colour. */
+.ico {
+  color: var(--muted);
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.section-label .ico,
+.btn .ico,
+.btn:hover .ico,
+.icon-btn .ico,
+.project-link .ico,
+.cert-verify .ico {
+  color: inherit;
+}
+
+.chip:hover .ico,
+.skill:hover .skill-title .ico,
+.step:hover .step-icon,
+.cert:hover .cert-icon,
+.role-toggle:hover .chevron,
+.role-toggle[aria-expanded="true"] .chevron {
+  color: var(--accent);
+}
+
+.btn-arrow:hover .ico {
+  transform: translateX(2px);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .section-title {
@@ -44,7 +84,7 @@
 /* ---------- Scroll reveal ---------- */
 .js .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
     opacity 0.6s ease,
     transform 0.6s ease;
@@ -120,6 +160,11 @@
   background: var(--surface-2);
 }
 
+.nav-links a.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .icon-btn {
   display: inline-grid;
   place-items: center;
@@ -163,7 +208,7 @@
   font-size: 1rem;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 900px) {
   .nav-links,
   .nav-links.is-open {
     display: flex;
@@ -214,7 +259,15 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ok);
+  background: var(--success);
+}
+
+.status-dot--accent {
+  background: var(--accent);
+}
+
+.status-dot--accent::after {
+  display: none; /* no pulse: this dot is decorative, not a live status */
 }
 
 .status-dot::after {
@@ -222,7 +275,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--ok);
+  background: var(--success);
   animation: pulse 2s ease-out infinite;
 }
 
@@ -258,13 +311,162 @@
   margin-bottom: 16px;
 }
 
-.hero-location {
+
+/* Highlight chips under the intro */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 32px; /* location line removed: chips sit right above the buttons */
+}
+
+.chip {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  transition: border-color 0.2s ease;
+}
+
+.chip:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+/* Two-column hero on desktop: text left, terminal card right */
+.hero-grid {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 56px;
+  }
+}
+
+/* Decorative terminal card */
+.terminal {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow: hidden;
+}
+
+@media (max-width: 479px) {
+  .terminal {
+    display: none;
+  }
+}
+
+/* narrow desktop column: slightly smaller text so lines don't wrap */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .terminal {
+    font-size: 0.78rem;
+  }
+
+  .terminal-line {
+    grid-template-columns: 11ch 1fr;
+    gap: 8px;
+  }
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.terminal-dots {
+  display: inline-flex;
   gap: 6px;
-  font-size: 0.95rem;
+}
+
+.terminal-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.terminal-dots span:nth-child(1) {
+  background: var(--danger);
+}
+
+.terminal-dots span:nth-child(2) {
+  background: var(--warning);
+}
+
+.terminal-dots span:nth-child(3) {
+  background: var(--success);
+}
+
+.terminal-title {
   color: var(--muted);
-  margin-bottom: 36px;
+  font-size: 0.78rem;
+}
+
+.terminal-body {
+  margin: 0;
+  padding: 18px 18px 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.terminal-line {
+  display: grid;
+  grid-template-columns: 11ch 1fr;
+  gap: 12px;
+}
+
+.terminal-line dt {
+  color: var(--accent);
+}
+
+.terminal-line dd {
+  margin: 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
 }
 
 .hero-actions {
@@ -455,7 +657,143 @@
   color: var(--accent);
 }
 
+/* Tighter nesting on phones so role bullets have room */
+@media (max-width: 639px) {
+  .timeline {
+    padding-left: 20px;
+  }
+
+  .timeline::before {
+    left: 4px;
+  }
+
+  .timeline-item::before {
+    left: -20px;
+    width: 11px;
+    height: 11px;
+  }
+
+  .job {
+    padding: 18px 14px;
+  }
+}
+
+/* Company with several roles (accordion) */
+.job-summary {
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.roles {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding-left: 20px;
+}
+
+.roles::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 20px;
+  bottom: 20px;
+  width: 1px;
+  background: var(--border);
+}
+
+.role {
+  position: relative;
+}
+
+.role::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 17px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--muted);
+}
+
+.role.is-current::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.role h4 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.role-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.role-toggle:hover {
+  background: var(--surface-2);
+}
+
+.role-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+}
+
+.when {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.role-title {
+  font-weight: 600;
+}
+
+.chevron {
+  transition:
+    color 0.2s ease,
+    transform 0.25s ease;
+}
+
+.role-toggle[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.role-panel {
+  padding: 6px 10px 14px;
+}
+
 /* ---------- Projects ---------- */
+/* 2 equal columns from tablet up, 1 on mobile */
+.project-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .grid {
   display: grid;
   gap: 20px;
@@ -470,6 +808,25 @@
 
 .project h3 {
   font-size: 1.15rem;
+}
+
+.project-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: -4px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.project-result {
+  align-items: flex-start;
+}
+
+.project-result .ico {
+  color: inherit;
+  margin-top: 2px; /* align with the first line when the text wraps */
 }
 
 .project-desc {
@@ -500,6 +857,12 @@
   padding: 18px;
 }
 
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .step-label {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -520,16 +883,95 @@
   margin-top: 4px;
 }
 
-/* arrow between steps: down on mobile, right on desktop */
-.step:not(:last-child)::after {
-  content: "↓";
+/* Pipeline "run": a track line behind the steps fills with cyan while the
+   steps light up one after another. Runs once when scrolled into view. */
+.pipeline {
+  position: relative;
+  gap: 20px;
+}
+
+.pipeline::before,
+.pipeline::after {
+  content: "";
   position: absolute;
-  left: 50%;
-  bottom: -19px;
-  transform: translateX(-50%);
-  font-family: var(--font-mono);
-  color: var(--muted);
+  left: 28px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.pipeline::after {
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.pipeline.is-visible::after {
+  animation: pipe-fill-y calc(var(--steps, 5) * 180ms) ease-out forwards;
+}
+
+.step {
   z-index: 1;
+}
+
+.step.is-soon {
+  border-style: dashed;
+  background: var(--bg);
+}
+
+.step.is-live .step-icon {
+  color: var(--accent);
+}
+
+/* light-up overlay: accent outline + soft glow, opacity-only animation */
+.step::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 24px -6px color-mix(in srgb, var(--accent) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pipeline.is-visible .step.is-live::before {
+  animation: step-on 0.4s ease-out forwards;
+  animation-delay: calc(var(--i) * 180ms);
+}
+
+.pipeline.is-visible .step.is-soon::before {
+  animation: step-pass 0.6s ease-out forwards;
+  animation-delay: calc(var(--i) * 180ms);
+}
+
+@keyframes pipe-fill-y {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pipe-fill-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes step-on {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes step-pass {
+  50% {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @media (min-width: 900px) {
@@ -538,13 +980,41 @@
     gap: 24px;
   }
 
-  .step:not(:last-child)::after {
-    content: "→";
-    left: auto;
-    right: -19px;
-    top: 50%;
+  .pipeline::before,
+  .pipeline::after {
+    left: 0;
+    right: 0;
+    top: 28px;
     bottom: auto;
-    transform: translateY(-50%);
+    width: auto;
+    height: 2px;
+  }
+
+  .pipeline::after {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .pipeline.is-visible::after {
+    animation-name: pipe-fill-x;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipeline::after,
+  .pipeline.is-visible::after {
+    animation: none;
+    transform: none;
+  }
+
+  .pipeline.is-visible .step.is-live::before,
+  .step.is-live::before {
+    animation: none;
+    opacity: 1;
+  }
+
+  .pipeline.is-visible .step.is-soon::before {
+    animation: none;
   }
 }
 
@@ -554,21 +1024,52 @@
 }
 
 /* ---------- Skills ---------- */
-.skill-group h3 {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 14px;
+.skills-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 760px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-level {
+  color: var(--accent);
+}
+
+.skill-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+}
+
+.skill-proof {
+  color: var(--muted);
+  flex-grow: 1;
+  margin-bottom: 6px;
+}
+
+.skills-note {
+  margin-top: 20px;
+  font-size: 0.95rem;
 }
 
 .certs {
   margin-top: 40px;
 }
 
-.certs h3 {
-  font-size: 1.15rem;
-  margin-bottom: 16px;
+.certs .section-label {
+  margin-bottom: 14px;
 }
 
 .cert-list {
@@ -577,15 +1078,78 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
 
-.cert-list li {
+.cert {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 12px;
   padding: 12px 16px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
   font-size: 0.95rem;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cert:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: var(--shadow);
+}
+
+.cert .meta {
+  white-space: nowrap;
+  padding-top: 2px;
+}
+
+.cert-icon {
+  margin-top: 2px;
+}
+
+.cert-name {
+  flex: 1;
+}
+
+.cert-verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* ---------- Back to top ---------- */
+.to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  box-shadow: var(--shadow);
+  animation: fade-in 0.25s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert:hover {
+    transform: none;
+  }
+
+  .to-top {
+    animation: none;
+  }
 }
 
 /* ---------- Contact ---------- */
@@ -602,10 +1166,266 @@
   gap: 12px;
 }
 
+.contact-note {
+  max-width: 600px;
+  margin-top: 24px;
+  font-size: 0.9rem;
+}
+
 .site-footer {
   padding: 32px 0;
   border-top: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/* =====================================================================
+   Final polish: colour accents and motion
+   Rules: animate only transform/opacity, run once (cursor blink aside),
+   and show the final state with prefers-reduced-motion.
+   ===================================================================== */
+
+/* ---------- Hero name: white→cyan gradient in dark mode only ---------- */
+:root[data-theme="dark"] .hero h1 {
+  background: linear-gradient(100deg, var(--text) 35%, var(--accent) 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Hero background: faint grid + one soft glow ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 760px;
+  height: 760px;
+  right: -180px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent) var(--glow-strength), transparent),
+    color-mix(in srgb, var(--violet) calc(var(--glow-strength) * 0.8), transparent) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .hero::after {
+    width: 520px;
+    height: 520px;
+    right: -220px;
+    top: 30%;
+  }
+}
+
+/* ---------- Hero entrance: fade up in sequence, 60ms apart ---------- */
+.hero-in {
+  animation: fade-up 0.32s ease-out both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* terminal: lines appear one by one, then the cursor starts blinking */
+.terminal {
+  animation: fade-in-plain 0.3s ease-out both;
+  animation-delay: 0.2s;
+}
+
+.terminal-line {
+  animation: line-in 0.22s ease-out both;
+  animation-delay: calc(0.45s + var(--l, 0) * 110ms);
+}
+
+.cursor {
+  animation:
+    fade-in-plain 0.01s linear both calc(0.45s + 6 * 110ms),
+    blink 1.1s steps(1) calc(0.45s + 6 * 110ms + 0.4s) infinite;
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes fade-in-plain {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Cards: gradient border + glow that follows the mouse ---------- */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-card::before,
+.glow-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* 1px cyan→violet border drawn with a mask */
+.glow-card::before {
+  inset: -1px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent), var(--violet));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* soft glow at the pointer position (set by useCardGlow) */
+.glow-card::after {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent) 9%, transparent),
+    color-mix(in srgb, var(--violet) 5%, transparent) 45%,
+    transparent 70%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glow-card:hover::before,
+  .glow-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- Skill level dots ---------- */
+.skill-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-level::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot, var(--accent));
+}
+
+.tone-daily {
+  --dot: var(--success);
+}
+
+.tone-hands-on {
+  --dot: var(--accent);
+}
+
+.tone-learning {
+  --dot: var(--warning);
+}
+
+/* ---------- Accordion: fade/slide open and close ---------- */
+.role-panel {
+  animation: panel-in 0.22s ease-out;
+}
+
+.role-panel.is-closing {
+  animation: panel-out 0.16s ease-in forwards;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- Buttons: press effect ---------- */
+.btn:active,
+.icon-btn:active,
+.role-toggle:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Header scroll progress ---------- */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ---------- Reduced motion: final state, no animation ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .terminal,
+  .terminal-line,
+  .role-panel,
+  .role-panel.is-closing {
+    animation: none;
+  }
+
+  .cursor {
+    animation: none;
+    opacity: 1;
+  }
+
+  .btn:active,
+  .icon-btn:active,
+  .role-toggle:active {
+    transform: none;
+  }
+
+  .glow-card::before,
+  .glow-card::after {
+    transition: none;
+  }
 }

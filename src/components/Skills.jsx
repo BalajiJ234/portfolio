@@ -1,78 +1,98 @@
-const GROUPS = [
-  {
-    title: "Support & Operations",
-    items: [
-      "Incident / Problem / Change Management (ITIL)",
-      "Root Cause Analysis",
-      "ServiceNow",
-      "Release Support",
-    ],
-  },
-  { title: "Monitoring & Logs", items: ["Dynatrace", "Kibana (ELK)"] },
-  { title: "Data", items: ["SQL", "PL/SQL", "SQL Server", "PostgreSQL", "MongoDB"] },
-  {
-    title: "DevOps & Cloud",
-    items: ["Git", "Docker", "GitHub Actions", "Linux", "AWS EC2", "Azure"],
-  },
-  {
-    title: "Development",
-    items: [
-      "React",
-      "TypeScript",
-      "JavaScript",
-      "Node.js / Express",
-      "Microservices",
-      "Microfrontends",
-    ],
-  },
-  {
-    title: "Integration & Workflow",
-    items: ["Camunda BPM", "API gateway integrations"],
-  },
-  { title: "AI-assisted Engineering", items: ["Claude Code", "Microsoft Copilot"] },
-];
+import {
+  Activity,
+  Award,
+  BadgeCheck,
+  Container,
+  Database,
+  ExternalLink,
+  Siren,
+  Trophy,
+  Wrench,
+} from "lucide-react";
+import { AWARDS, CERTIFICATIONS, SKILLS, SKILLS_NOTE } from "../data/content";
+import { Icon, SectionLabel } from "./Icons";
 
-const CERTS = [
-  { name: "Microsoft Certified: Azure AI Fundamentals (AI-900)", year: "2025" },
-  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", year: "2023" },
-  { name: "Capgemini L1 Industry Certification – Global Public Sector", year: "2026" },
-  { name: "Capgemini OCEAN Certified L1 – Front End (ReactJS)", year: "2024" },
-  { name: "Agile Software Development (Coursera)", year: "2021" },
-  { name: "'Project Star' award, Capgemini", year: "Q4 2022" },
-  { name: "'Top Performer' of the year, Capgemini", year: "2021" },
-];
+const SKILL_ICONS = { Siren, Activity, Database, Container };
+
+// level label → coloured dot: daily (green), hands-on (cyan), learning (amber)
+function toneFor(level) {
+  if (level.startsWith("daily")) return "tone-daily";
+  if (level.startsWith("hands-on")) return "tone-hands-on";
+  return "tone-learning";
+}
 
 function Skills() {
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
       <div className="container">
-        <p className="section-label reveal">// skills</p>
+        <SectionLabel icon={Wrench} className="reveal">
+          skills
+        </SectionLabel>
         <h2 id="skills-title" className="section-title reveal">
           Skills
         </h2>
 
-        <div className="grid">
-          {GROUPS.map((group) => (
-            <div key={group.title} className="card skill-group reveal">
-              <h3>{group.title}</h3>
-              <ul className="tags">
-                {group.items.map((item) => (
-                  <li key={item} className="tag tag-plain">
-                    {item}
+        <div className="skills-grid">
+          {SKILLS.map((skill) => (
+            <article key={skill.title} className="card skill glow-card reveal">
+              <p className={`meta skill-level ${toneFor(skill.level)}`}>{skill.level}</p>
+              <h3 className="skill-title">
+                <Icon as={SKILL_ICONS[skill.icon]} size={20} />
+                {skill.title}
+              </h3>
+              <p className="skill-proof">{skill.proof}</p>
+              <ul className="tags" aria-label={`${skill.title} tools`}>
+                {skill.tags.map((tag) => (
+                  <li key={tag} className="tag tag-plain">
+                    {tag}
                   </li>
                 ))}
               </ul>
-            </div>
+            </article>
           ))}
         </div>
 
+        <p className="skills-note muted reveal">{SKILLS_NOTE}</p>
+
         <div className="certs reveal">
-          <h3>Certifications &amp; awards</h3>
+          <SectionLabel icon={Award}>certifications</SectionLabel>
+          <h3 className="sr-only">Certifications</h3>
           <ul className="cert-list">
-            {CERTS.map((cert) => (
-              <li key={cert.name}>
-                <span>{cert.name}</span>
+            {CERTIFICATIONS.map((cert) => (
+              <li key={cert.name} className="cert glow-card">
+                <Icon as={BadgeCheck} className="cert-icon" />
+                <span className="cert-name">
+                  {cert.name}
+                  {cert.credentialUrl && (
+                    <a
+                      href={cert.credentialUrl}
+                      className="cert-verify"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Verify
+                      <Icon as={ExternalLink} size={14} />
+                      <span className="sr-only">
+                        {cert.name} credential (opens in a new tab)
+                      </span>
+                    </a>
+                  )}
+                </span>
                 <span className="meta">{cert.year}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="certs reveal">
+          <SectionLabel icon={Trophy}>awards</SectionLabel>
+          <h3 className="sr-only">Awards</h3>
+          <ul className="cert-list">
+            {AWARDS.map((award) => (
+              <li key={award.name} className="cert glow-card">
+                <Icon as={Trophy} className="cert-icon" />
+                <span className="cert-name">{award.name}</span>
+                <span className="meta">{award.year}</span>
               </li>
             ))}
           </ul>
