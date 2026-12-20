@@ -79,6 +79,10 @@ function Nav() {
   function toggleTheme() {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
+    // browser UI colour (mobile address bar) follows the theme
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", next === "light" ? "#f8fafc" : "#0b0f14");
     try {
       localStorage.setItem("theme", next);
     } catch {
