@@ -34,7 +34,9 @@ The "Download resume" button shows only when `public/resume.pdf` exists.
 - Hosted on GitHub Pages, served through Cloudflare.
 - Deployed by GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):
   `npm ci` → lint → build → deploy to GitHub Pages.
-- A deploy runs when a release is published (tags `v*`), or manually from the Actions tab.
+- Deploys are triggered by publishing a GitHub release (tags `v*`), not by merging to `main`.
+  A manual run from the Actions tab also deploys.
+- Monitoring: UptimeRobot, 5-minute checks with email alerts. Status page: https://stats.uptimerobot.com/eYbQV7BJTL
 
 ## Pipeline status
 
@@ -44,7 +46,7 @@ The "Download resume" button shows only when `public/resume.pdf` exists.
 | CI: GitHub Actions (lint, build) | ✅ live |
 | Automatic deploy to GitHub Pages (behind Cloudflare) | ✅ live |
 | Docker image | planned |
-| Uptime monitoring | planned |
+| Uptime monitoring (UptimeRobot) | ✅ live |
 
 ## Security
 
