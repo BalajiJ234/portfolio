@@ -28,14 +28,22 @@ Components in `src/components/` only handle layout.
 
 The "Download resume" button shows only when `public/resume.pdf` exists.
 
+## Hosting and deploy
+
+- Live at [balaji-dev.in](https://balaji-dev.in) (custom domain).
+- Hosted on GitHub Pages, served through Cloudflare.
+- Deployed by GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):
+  `npm ci` → lint → build → deploy to GitHub Pages.
+- A deploy runs when a release is published (tags `v*`), or manually from the Actions tab.
+
 ## Pipeline status
 
 | Step | Status |
 | --- | --- |
-| Code on GitHub | live |
-| CI: GitHub Actions (lint, build) | planned |
+| Code on GitHub | ✅ live |
+| CI: GitHub Actions (lint, build) | ✅ live |
+| Automatic deploy to GitHub Pages (behind Cloudflare) | ✅ live |
 | Docker image | planned |
-| Deploy to Hostinger | planned |
 | Uptime monitoring | planned |
 
 ## Security

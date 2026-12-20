@@ -3,7 +3,8 @@ import { NAV_LINKS } from "../data/content";
 
 // Clean section URLs on a one-page site: /experience instead of /#experience.
 // No router: History API + scrollIntoView. The server must serve index.html
-// for these paths (Vite does this in dev; see public/.htaccess for Hostinger).
+// for these paths (Vite does this in dev; on GitHub Pages the deploy workflow copies index.html
+// to 404.html).
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.id);
 

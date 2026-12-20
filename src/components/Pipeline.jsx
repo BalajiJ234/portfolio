@@ -1,6 +1,6 @@
 import { Container, GitBranch, HeartPulse, PlayCircle, Rocket, Workflow } from "lucide-react";
-import { PIPELINE } from "../data/content";
-import { Icon, SectionLabel } from "./Icons";
+import { PIPELINE, SITE } from "../data/content";
+import { GitHubIcon, Icon, SectionLabel } from "./Icons";
 
 const STEP_ICONS = { GitBranch, PlayCircle, Container, Rocket, HeartPulse };
 
@@ -32,6 +32,19 @@ function Pipeline() {
             </li>
           ))}
         </ol>
+
+        <p className="pipeline-note muted reveal">
+          <a
+            href={SITE.repo}
+            className="pipeline-source"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <GitHubIcon />
+            Source and workflow: GitHub
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </p>
       </div>
     </section>
   );
