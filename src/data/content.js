@@ -14,6 +14,8 @@ export const SITE = {
   github: "https://github.com/BalajiJ234",
   // Portfolio source and deploy workflow, linked under the pipeline diagram
   repo: "https://github.com/BalajiJ234/portfolio",
+  // Public UptimeRobot status page (plain link only: no API calls, no keys)
+  status: "https://stats.uptimerobot.com/eYbQV7BJTL",
   // File lives in public/resume.pdf (not imported, so the build passes without it)
   resume: {
     href: "/resume.pdf",
@@ -183,7 +185,7 @@ export const PIPELINE = [
   { icon: "PlayCircle", label: "02 · ci", title: "CI", detail: "GitHub Actions: lint, build", done: true },
   { icon: "Container", label: "03 · build", title: "Docker image", detail: "Containerised build", done: false },
   { icon: "Rocket", label: "04 · deploy", title: "Deploy", detail: "GitHub Pages, served through Cloudflare", done: true },
-  { icon: "HeartPulse", label: "05 · monitor", title: "Monitor", detail: "Uptime check", done: false },
+  { icon: "HeartPulse", label: "05 · monitor", title: "Monitor", detail: "UptimeRobot: checks every 5 minutes, email alerts", done: true },
 ];
 
 export const SKILLS = [

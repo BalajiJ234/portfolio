@@ -44,6 +44,16 @@ function Pipeline() {
             Source and workflow: GitHub
             <span className="sr-only">(opens in a new tab)</span>
           </a>
+          <a
+            href={SITE.status}
+            className="pipeline-source"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon as={HeartPulse} />
+            Live status <span aria-hidden="true">↗</span>
+            <span className="sr-only">(UptimeRobot status page, opens in a new tab)</span>
+          </a>
         </p>
       </div>
     </section>
