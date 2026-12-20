@@ -661,6 +661,17 @@
   color: var(--accent);
 }
 
+/* A single company needs no timeline: no dot, line or left gutter */
+/* two classes so it also beats the phone rule below */
+.timeline.timeline--single {
+  padding-left: 0;
+}
+
+.timeline--single::before,
+.timeline--single .timeline-item::before {
+  display: none;
+}
+
 /* Tighter nesting on phones so role bullets have room */
 @media (max-width: 639px) {
   .timeline {
@@ -1049,6 +1060,12 @@
 .pipeline-note {
   margin-top: 24px;
   font-size: 0.95rem;
+}
+
+.pipeline-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* ---------- Skills ---------- */

@@ -112,7 +112,8 @@ function Experience() {
           Experience
         </h2>
 
-        <ol className="timeline">
+        {/* One company: plain card, no timeline dot or connector line */}
+        <ol className={`timeline${EXPERIENCE.length === 1 ? " timeline--single" : ""}`}>
           {EXPERIENCE.map((job) => (
             <li key={job.company} className="timeline-item reveal">
               <article className="card job">

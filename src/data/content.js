@@ -12,6 +12,8 @@ export const SITE = {
   linkedin: "https://www.linkedin.com/in/balaji-janarthanan",
   // GitHub profile (owner of the portfolio repo), shown in Hero and Contact
   github: "https://github.com/BalajiJ234",
+  // Portfolio source and deploy workflow, linked under the pipeline diagram
+  repo: "https://github.com/BalajiJ234/portfolio",
   // File lives in public/resume.pdf (not imported, so the build passes without it)
   resume: {
     href: "/resume.pdf",
@@ -49,7 +51,7 @@ export const CONTACT_NOTE =
 // showPipeline: set to true to show the "How this site is built" section
 // and its nav link again (all pipeline code is kept).
 export const FEATURES = {
-  showPipeline: false,
+  showPipeline: true,
 };
 
 export const NAV_LINKS = [
@@ -118,16 +120,6 @@ export const EXPERIENCE = [
       },
     ],
   },
-  {
-    company: "Round's Edge Technologies",
-    role: "Front End Developer",
-    dates: "Sep 2020 – Feb 2021",
-    location: "Coimbatore, India",
-    client: "Client: Edenred (UAE)",
-    points: [
-      "Built front-end screens for a payroll management system using ReactJS, SASS, HTML5 and CSS3.",
-    ],
-  },
 ];
 
 export const PROJECTS = [
@@ -188,9 +180,9 @@ export const PROJECTS = [
 // done: false → step renders dimmed, dashed, with a "planned" tag.
 export const PIPELINE = [
   { icon: "GitBranch", label: "01 · code", title: "Code", detail: "GitHub", done: true },
-  { icon: "PlayCircle", label: "02 · ci", title: "CI", detail: "GitHub Actions: lint, build", done: false },
+  { icon: "PlayCircle", label: "02 · ci", title: "CI", detail: "GitHub Actions: lint, build", done: true },
   { icon: "Container", label: "03 · build", title: "Docker image", detail: "Containerised build", done: false },
-  { icon: "Rocket", label: "04 · deploy", title: "Deploy", detail: "Hostinger", done: false },
+  { icon: "Rocket", label: "04 · deploy", title: "Deploy", detail: "GitHub Pages, served through Cloudflare", done: true },
   { icon: "HeartPulse", label: "05 · monitor", title: "Monitor", detail: "Uptime check", done: false },
 ];
 
