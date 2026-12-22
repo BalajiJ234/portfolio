@@ -107,8 +107,8 @@ function Hero() {
             <img
               src={SITE.photo}
               alt={SITE.name}
-              width="96"
-              height="96"
+              width="80"
+              height="80"
               decoding="async"
               className="hero-photo"
             />
