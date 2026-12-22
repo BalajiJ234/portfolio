@@ -23,10 +23,10 @@
   /* mouse-follow glow inside cards (accent / violet strength) */
   --card-glow-a: 9%;
   --card-glow-b: 5%;
-  /* hero photo circle: contrasts with the page, same colours as the name
-     gradient (near-white into cyan) */
-  --avatar-bg-from: var(--text);
-  --avatar-bg-to: var(--accent);
+  /* hero photo circle: lighter than the page but soft, from the palette:
+     muted slate into a deep cyan (accent mixed into the page colour) */
+  --avatar-bg-from: var(--muted);
+  --avatar-bg-to: color-mix(in srgb, var(--accent) 55%, var(--bg));
   color-scheme: dark;
 }
 

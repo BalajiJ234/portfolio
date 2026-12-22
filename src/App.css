@@ -318,15 +318,42 @@
 }
 
 .hero-photo {
+  --avatar-bg: linear-gradient(180deg, var(--avatar-bg-from), var(--avatar-bg-to));
+  position: relative;
+  display: block;
   flex-shrink: 0;
   width: 72px;
   height: 72px;
+  overflow: hidden;
+  /* keeps the blend below inside the circle */
+  isolation: isolate;
   border-radius: 50%;
-  object-fit: cover;
   /* transparent cut-out on a per-theme gradient (tokens in index.css) */
-  background: linear-gradient(180deg, var(--avatar-bg-from), var(--avatar-bg-to));
+  background: var(--avatar-bg);
   border: 2px solid var(--accent);
   box-shadow: var(--card-shadow-rest);
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* a little less colour, so the photo sits closer to the background */
+  filter: saturate(0.85);
+}
+
+/* Tone wash: the circle's own gradient laid over the photo and blended, so
+   skin and shirt pick up the background colour. Over the background itself it
+   blends with the same colours, so the background does not change. */
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--avatar-bg);
+  mix-blend-mode: soft-light;
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 @media (min-width: 1100px) {

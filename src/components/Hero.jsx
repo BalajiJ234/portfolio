@@ -105,14 +105,16 @@ function Hero() {
               not lazy-loaded; width/height reserve its space (no layout
               shift). The circle colour behind it is set per theme in CSS. */}
           <div className="hero-name hero-in" style={{ "--i": 1 }}>
-            <img
-              src={SITE.photo}
-              alt={SITE.name}
-              width="80"
-              height="80"
-              decoding="async"
-              className="hero-photo"
-            />
+            {/* wrapper holds the circle, background and tone wash (::after) */}
+            <span className="hero-photo">
+              <img
+                src={SITE.photo}
+                alt={SITE.name}
+                width="80"
+                height="80"
+                decoding="async"
+              />
+            </span>
             <h1 id="hero-name">{SITE.name}</h1>
           </div>
           <p className="hero-title hero-in" style={{ "--i": 2 }}>
