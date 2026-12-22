@@ -14,8 +14,12 @@ export const SITE = {
   github: "https://github.com/BalajiJ234",
   // Portfolio source and deploy workflow, linked under the pipeline diagram
   repo: "https://github.com/BalajiJ234/portfolio",
-  // Hero photo: 192px WebP (2x the 96px display). Original is kept out of the repo.
-  photo: "/images/balaji-192.webp",
+  // Hero photo, one per theme (600x600 WebP). index.html preloads the same
+  // paths, so keep both places in step if a file is renamed.
+  photo: {
+    dark: "/images/profile_slate_level.webp",
+    light: "/images/profile_light_level.webp",
+  },
   // Public UptimeRobot status page (plain link only: no API calls, no keys)
   status: "https://stats.uptimerobot.com/eYbQV7BJTL",
   // File lives in public/resume.pdf (not imported, so the build passes without it)

@@ -1,9 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Activity, ArrowRight, Bot, Download, SearchCode } from "lucide-react";
 import { HERO, SITE } from "../data/content";
 import { GitHubIcon, Icon, LinkedInIcon } from "./Icons";
 
 const CHIP_ICONS = { Activity, SearchCode, Bot };
+
+// Current theme from <html data-theme>, which the inline script in index.html
+// sets before first paint and the Nav toggle changes. Re-renders on change.
+function subscribeTheme(onChange) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}
+
+function useTheme() {
+  return useSyncExternalStore(subscribeTheme, () =>
+    document.documentElement.dataset.theme === "light" ? "light" : "dark",
+  );
+}
 
 // Show the resume button only if public/resume.pdf really exists
 function useResumeAvailable(href) {
@@ -94,6 +111,7 @@ function TerminalCard() {
 
 function Hero() {
   const resumeAvailable = useResumeAvailable(SITE.resume.href);
+  const theme = useTheme();
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-name">
@@ -101,11 +119,12 @@ function Hero() {
         <div className="hero-main">
           <RoleBadge />
 
-          {/* Photo beside the name (above it on phones). In the hero, so not
-              lazy-loaded; width/height reserve its space (no layout shift). */}
+          {/* Photo beside the name (above it below 1100px), one file per
+              theme. In the hero, so not lazy-loaded; width/height reserve
+              its space (no layout shift). */}
           <div className="hero-name hero-in" style={{ "--i": 1 }}>
             <img
-              src={SITE.photo}
+              src={SITE.photo[theme]}
               alt={SITE.name}
               width="80"
               height="80"

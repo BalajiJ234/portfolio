@@ -56,6 +56,16 @@
         root.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.content = theme === "light" ? "#f8fafc" : "#0b0f14";
+        // Preload only the hero photo for this theme (same paths as SITE.photo
+        // in src/data/content.js)
+        var pre = document.createElement("link");
+        pre.rel = "preload";
+        pre.as = "image";
+        pre.href =
+          theme === "light"
+            ? "/images/profile_light_level.webp"
+            : "/images/profile_slate_level.webp";
+        document.head.appendChild(pre);
         root.classList.add("js");
       })();
     </script>
