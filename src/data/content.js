@@ -14,6 +14,10 @@ export const SITE = {
   github: "https://github.com/BalajiJ234",
   // Portfolio source and deploy workflow, linked under the pipeline diagram
   repo: "https://github.com/BalajiJ234/portfolio",
+  // Hero photo: 600x600 WebP cut-out with a transparent background; the circle
+  // colour behind it comes from --avatar-bg-from/--avatar-bg-to (index.css).
+  // index.html preloads the same path, so keep both in step if renamed.
+  photo: "/images/profile_cutout.webp",
   // Public UptimeRobot status page (plain link only: no API calls, no keys)
   status: "https://stats.uptimerobot.com/eYbQV7BJTL",
   // File lives in public/resume.pdf (not imported, so the build passes without it)

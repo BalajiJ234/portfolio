@@ -23,6 +23,10 @@
   /* mouse-follow glow inside cards (accent / violet strength) */
   --card-glow-a: 9%;
   --card-glow-b: 5%;
+  /* hero photo circle: lighter than the page but soft, from the palette:
+     muted slate into a deep cyan (accent mixed into the page colour) */
+  --avatar-bg-from: var(--muted);
+  --avatar-bg-to: color-mix(in srgb, var(--accent) 55%, var(--bg));
   color-scheme: dark;
 }
 
@@ -48,6 +52,10 @@
   --card-shadow-rest: 0 1px 2px rgba(15, 23, 42, 0.05), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
   --card-glow-a: 12%;
   --card-glow-b: 8%;
+  /* hero photo circle: contrasts with the page, same colours as the name
+     gradient (dark navy into deep teal) */
+  --avatar-bg-from: var(--text);
+  --avatar-bg-to: var(--accent);
   color-scheme: light;
 }
 
