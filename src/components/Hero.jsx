@@ -101,9 +101,19 @@ function Hero() {
         <div className="hero-main">
           <RoleBadge />
 
-          <h1 id="hero-name" className="hero-in" style={{ "--i": 1 }}>
-            {SITE.name}
-          </h1>
+          {/* Photo beside the name (above it on phones). In the hero, so not
+              lazy-loaded; width/height reserve its space (no layout shift). */}
+          <div className="hero-name hero-in" style={{ "--i": 1 }}>
+            <img
+              src={SITE.photo}
+              alt={SITE.name}
+              width="96"
+              height="96"
+              decoding="async"
+              className="hero-photo"
+            />
+            <h1 id="hero-name">{SITE.name}</h1>
+          </div>
           <p className="hero-title hero-in" style={{ "--i": 2 }}>
             {SITE.title}
           </p>
