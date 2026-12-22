@@ -323,15 +323,10 @@
   height: 72px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--surface);
-  border: 2px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  /* transparent cut-out on a per-theme gradient (tokens in index.css) */
+  background: linear-gradient(180deg, var(--avatar-bg-from), var(--avatar-bg-to));
+  border: 2px solid var(--accent);
   box-shadow: var(--card-shadow-rest);
-}
-
-/* Light theme: a slightly darker border so the light photo stands out
-   from the light page */
-:root[data-theme="light"] .hero-photo {
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
 }
 
 @media (min-width: 1100px) {

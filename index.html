@@ -40,6 +40,9 @@
     />
     <meta name="twitter:image" content="https://balaji-dev.in/og.png" />
 
+    <!-- Hero photo (same path as SITE.photo in src/data/content.js) -->
+    <link rel="preload" as="image" href="/images/profile_cutout.webp" />
+
     <!-- Set theme before first paint to avoid a flash of the wrong theme.
          Dark by default; a saved choice from the toggle wins on later visits.
          The system setting (prefers-color-scheme) is deliberately ignored. -->
@@ -56,16 +59,6 @@
         root.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.content = theme === "light" ? "#f8fafc" : "#0b0f14";
-        // Preload only the hero photo for this theme (same paths as SITE.photo
-        // in src/data/content.js)
-        var pre = document.createElement("link");
-        pre.rel = "preload";
-        pre.as = "image";
-        pre.href =
-          theme === "light"
-            ? "/images/profile_light_level.webp"
-            : "/images/profile_slate_level.webp";
-        document.head.appendChild(pre);
         root.classList.add("js");
       })();
     </script>
