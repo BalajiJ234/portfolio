@@ -298,13 +298,17 @@
 }
 
 /* Photo + name.
-   Below 1100px (tablet, phone, narrow desktop): photo above the name, centred.
-   From 1100px: photo to the left, vertically centred, name on one line. */
+   Below 1100px (phone, tablet, medium desktop): photo above the name,
+   left-aligned with the rest of the hero.
+   From 1100px (wide desktop): photo to the left, vertically centred; only
+   there do photo + name fit on one line at the name's normal size.
+   Gap photo-name is 16px in both layouts. The badge above keeps its own
+   28px margin, the same gap it had to the name before. */
 .hero-name {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 16px;
   margin-bottom: 16px;
 }
 
@@ -315,7 +319,6 @@
 
 .hero-photo {
   flex-shrink: 0;
-  align-self: center;
   width: 72px;
   height: 72px;
   border-radius: 50%;
@@ -333,7 +336,6 @@
   }
 
   .hero-photo {
-    align-self: auto;
     width: 80px;
     height: 80px;
   }
