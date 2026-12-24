@@ -241,14 +241,14 @@ export const SKILLS = [
     level: "hands-on · still learning",
     title: "DevOps & Cloud",
     proof:
-      "Package my tools with Docker Compose. Now learning CI/CD pipelines and Kubernetes.",
+      "Package my tools with Docker and Docker Compose, and run the CI/CD pipeline for this site with GitHub Actions. Now learning Kubernetes.",
     // A tag ending in "(learning)" renders that part in muted text (Skills.jsx)
     tags: [
       "Linux",
       "Git",
       "Docker",
       "Docker Compose",
-      "GitHub Actions (learning)",
+      "GitHub Actions",
       "Azure (AZ-900, AI-900)",
     ],
   },
