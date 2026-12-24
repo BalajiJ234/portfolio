@@ -197,6 +197,19 @@ export const PIPELINE = [
   { icon: "HeartPulse", label: "05 · monitor", title: "Monitor", detail: "UptimeRobot: checks every 5 minutes, email alerts", done: true },
 ];
 
+// Pipeline puzzle: the cards shuffle and the visitor puts them back in order
+export const PIPELINE_GAME = {
+  start: "Play: put the pipeline in order",
+  hint: "Tap two cards to swap them, or drag one onto another.",
+  hiddenLabel: "?? · ????",
+  status: (inPlace, total, moves) =>
+    `${inPlace} / ${total} in place · ${moves} ${moves === 1 ? "move" : "moves"}`,
+  won: (moves) => `Pipeline fixed in ${moves} ${moves === 1 ? "move" : "moves"} ✓`,
+  again: "Play again",
+  exit: "Show the answer",
+  close: "Close",
+};
+
 export const SKILLS = [
   {
     icon: "Siren",
