@@ -28,6 +28,8 @@ export const SITE = {
 
 export const HERO = {
   badge: "Software Engineer · Abu Dhabi, UAE",
+  // back of the hero photo (shown on hover)
+  initials: "BJ",
   // icon names map to lucide-react icons in Hero.jsx
   chips: [
     { icon: "Wrench", text: "Built 2 internal tools" },

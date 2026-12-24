@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Activity, ArrowRight, Bot, Download, Wrench } from "lucide-react";
 import { HERO, SITE } from "../data/content";
 import { GitHubIcon, Icon, LinkedInIcon } from "./Icons";
@@ -27,6 +27,52 @@ function useResumeAvailable(href) {
   }, [href]);
 
   return available;
+}
+
+// True when the media query matches (updates if it changes)
+function useMediaQuery(query) {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mql = window.matchMedia(query);
+      mql.addEventListener("change", onChange);
+      return () => mql.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
+// Hero photo as a coin: photo on the front, initials on the back.
+// Mouse: hover turns it (CSS only, decorative). Touch screens have no hover,
+// so there it is a button and a tap turns it.
+function PhotoCoin() {
+  const touch = !useMediaQuery("(hover: hover)");
+  const [turned, setTurned] = useState(false);
+
+  const faces = (
+    <span className="hero-coin">
+      <span className="hero-photo hero-coin-face">
+        <img src={SITE.photo} alt={SITE.name} width="80" height="80" decoding="async" />
+      </span>
+      <span className="hero-coin-face hero-coin-back" aria-hidden="true">
+        <span>{HERO.initials}</span>
+      </span>
+    </span>
+  );
+
+  if (!touch) return <span className="hero-photo-btn">{faces}</span>;
+
+  return (
+    <button
+      type="button"
+      className={`hero-photo-btn${turned ? " is-coin" : ""}`}
+      aria-label="Flip photo"
+      aria-pressed={turned}
+      onClick={() => setTurned(!turned)}
+    >
+      {faces}
+    </button>
+  );
 }
 
 // Re-enable when uptime monitoring is live (not used yet: it would claim
@@ -105,16 +151,8 @@ function Hero() {
               not lazy-loaded; width/height reserve its space (no layout
               shift). The circle colour behind it is set per theme in CSS. */}
           <div className="hero-name hero-in" style={{ "--i": 1 }}>
-            {/* wrapper holds the circle, background and tone wash (::after) */}
-            <span className="hero-photo">
-              <img
-                src={SITE.photo}
-                alt={SITE.name}
-                width="80"
-                height="80"
-                decoding="async"
-              />
-            </span>
+            {/* photo coin: hover (mouse) or tap (touch) shows the initials */}
+            <PhotoCoin />
             <h1 id="hero-name">{SITE.name}</h1>
           </div>
           <p className="hero-title hero-in" style={{ "--i": 2 }}>
