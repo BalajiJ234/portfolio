@@ -43,8 +43,8 @@ export const HERO = {
       ["platform", "TAMM · Abu Dhabi Government"],
       ["monitoring", "Dynatrace · Kibana · Grafana"],
       ["data", "SQL · PL/SQL · Python"],
-      ["tooling", "Docker · Compose · Git"],
-      ["learning", "CI/CD · Kubernetes"],
+      ["tooling", "Docker · GitHub Actions · Git"],
+      ["learning", "Kubernetes"],
     ],
   },
 };
