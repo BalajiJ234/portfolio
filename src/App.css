@@ -298,17 +298,15 @@
 }
 
 /* Photo + name.
-   Below 1100px (phone, tablet, medium desktop): photo above the name,
-   left-aligned with the rest of the hero.
-   From 1100px (wide desktop): photo to the left, vertically centred; only
-   there do photo + name fit on one line at the name's normal size.
-   Gap photo-name is 16px in both layouts. The badge above keeps its own
-   28px margin, the same gap it had to the name before. */
+   Small phones (below 480px): photo above the name, left-aligned.
+   From 480px: photo to the left of the name on one row, vertically centred,
+   sized to the name (0.9 x the name's font size, same clamp as .hero h1), so
+   the two read as one unit. Name stays on one line. */
 .hero-name {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 14px;
   margin-bottom: 16px;
 }
 
@@ -322,8 +320,8 @@
   position: relative;
   display: block;
   flex-shrink: 0;
-  width: 72px;
-  height: 72px;
+  width: 56px;
+  height: 56px;
   overflow: hidden;
   /* keeps the blend below inside the circle */
   isolation: isolate;
@@ -356,30 +354,37 @@
   pointer-events: none;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 480px) {
   .hero-name {
     flex-direction: row;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
   }
 
   .hero-photo {
-    width: 80px;
-    height: 80px;
+    --photo-size: calc(clamp(2.4rem, 7vw, 4.2rem) * 0.9);
+    width: var(--photo-size);
+    height: var(--photo-size);
   }
 
-  /* never wrap the name: the left column grows to fit photo + name
-     (min-content), and the terminal card takes the rest */
   .hero-name h1 {
     white-space: nowrap;
   }
+}
 
-  /* .hero prefix: beats the base .hero-grid rule further down the file */
+/* Two columns: the left column grows to fit photo + name (min-content) and
+   the terminal card takes the rest. 3fr / 2fr = the same 60/40 split as
+   1.2fr / 0.8fr. The .hero prefix beats the base .hero-grid rule further down.
+   1024-1099px is the tightest width, so the column gap is smaller there. */
+@media (min-width: 1024px) {
   .hero .hero-grid {
-    /* 3fr / 2fr = the same 60/40 split as 1.2fr / 0.8fr, but factors >= 1,
-       so the terminal gets all the remaining space once the left column is
-       sized to fit the name */
     grid-template-columns: minmax(min-content, 3fr) minmax(0, 2fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .hero .hero-grid {
     gap: 40px;
   }
 }
@@ -477,6 +482,20 @@
   .terminal-line {
     grid-template-columns: 11ch 1fr;
     gap: 8px;
+  }
+}
+
+/* 1024-1099px: the narrowest terminal card (the name column takes more room),
+   so slightly smaller text and padding keep every line on one line. */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .terminal {
+    font-size: 0.72rem;
+  }
+
+  /* .terminal prefix: beats the base .terminal-body rule further down */
+  .terminal .terminal-body {
+    padding-left: 14px;
+    padding-right: 14px;
   }
 }
 
@@ -620,6 +639,10 @@
   color: var(--muted);
 }
 
+.about-text + .about-text {
+  margin-top: 16px;
+}
+
 /* ---------- Cards (shared) ---------- */
 .card {
   background: var(--surface);
@@ -673,6 +696,17 @@
   background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--border);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Hovered pill picks up the accent colour (cyan in dark, teal in light) */
+.tag-plain:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 
 .tag-note {
@@ -1206,9 +1240,23 @@
   margin-bottom: 6px;
 }
 
+/* Slim strip under the skills grid: label + tool pills on one row
+   (they wrap under each other on narrow screens) */
 .skills-note {
   margin-top: 20px;
-  font-size: 0.95rem;
+  padding: 14px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.skills-note-label {
+  margin: 0;
+}
+
+.skills-note .tags {
+  margin: 0;
 }
 
 .certs {

@@ -1,6 +1,6 @@
 # balaji-dev.in — personal portfolio
 
-One-page portfolio for an Application Support Engineer growing into DevOps/SRE.
+One-page portfolio for a Software Engineer growing into DevOps/SRE.
 The repo doubles as hands-on DevOps practice: Git, CI/CD, deploy and monitoring.
 
 ## Stack
@@ -20,6 +20,30 @@ npm run dev      # dev server at http://localhost:5173
 npm run lint
 npm run build    # production build in dist/
 ```
+
+## Run with Docker
+
+The [`Dockerfile`](Dockerfile) builds the site with Node, then serves `dist/`
+with nginx as a non-root user on port 8080 ([`nginx.conf`](nginx.conf)).
+
+```bash
+docker build -t portfolio:local .                          # build the image
+docker run -d --name portfolio -p 8080:8080 portfolio:local   # start it
+# open http://localhost:8080
+docker image ls portfolio:local                            # image size
+docker stop portfolio && docker rm portfolio               # stop and remove
+```
+
+Or with Compose (includes a healthcheck):
+
+```bash
+docker compose up -d --build   # build and start
+docker compose ps              # STATUS shows (healthy) after a few seconds
+docker compose down            # stop and remove
+```
+
+A separate workflow ([`.github/workflows/docker-build.yml`](.github/workflows/docker-build.yml))
+builds the image on every pull request to `main`. It does not push the image anywhere.
 
 ## Editing content
 
@@ -45,7 +69,7 @@ The "Download resume" button shows only when `public/resume.pdf` exists.
 | Code on GitHub | ✅ live |
 | CI: GitHub Actions (lint, build) | ✅ live |
 | Automatic deploy to GitHub Pages (behind Cloudflare) | ✅ live |
-| Docker image | planned |
+| Docker image (nginx, non-root), built on every pull request | ✅ live |
 | Uptime monitoring (UptimeRobot) | ✅ live |
 
 ## Security

@@ -3,9 +3,8 @@
 export const SITE = {
   name: "Balaji Janarthanan",
   logo: { main: "balaji-dev", accent: ".in" },
-  title:
-    "Application Support Engineer | Production Support L2/L3 | Monitoring & Automation",
-  lede: "I keep production systems stable, find root causes fast, and automate the manual work. Now growing into DevOps and SRE.",
+  title: "Software Engineer | Production Support L2/L3 | Backend Development",
+  lede: "I built two internal tools that reduce manual effort, so my team can focus on real issues and real support. Now growing into DevOps and SRE.",
   location: "Abu Dhabi, UAE",
   // Email is stored in two parts and joined at runtime (Contact.jsx) to reduce scraping.
   emailParts: { user: "balajijanarthanan1997", domain: "gmail.com" },
@@ -28,24 +27,24 @@ export const SITE = {
 };
 
 export const HERO = {
-  badge: "Application Support · Abu Dhabi, UAE",
+  badge: "Software Engineer · Abu Dhabi, UAE",
   // icon names map to lucide-react icons in Hero.jsx
   chips: [
-    { icon: "Activity", text: "5+ yrs production support" },
-    { icon: "SearchCode", text: "Root cause analysis" },
+    { icon: "Wrench", text: "Built 2 internal tools" },
     { icon: "Bot", text: "Cut onboarding time ~70%" },
+    { icon: "Activity", text: "5.5+ yrs production support" },
   ],
   // Decorative terminal card (desktop/tablet only). Facts only, no fake commands.
   terminal: {
     title: "balaji@abu-dhabi: ~",
     lines: [
-      ["role", "Application Support L2.5"],
-      ["experience", "5+ years"],
-      ["platform", "government digital services"],
+      ["role", "Software Engineer · L2.5 support"],
+      ["experience", "5.5+ years"],
+      ["platform", "TAMM · Abu Dhabi Government"],
       ["monitoring", "Dynatrace · Kibana · Grafana"],
       ["data", "SQL · PL/SQL · Python"],
-      ["tooling", "Docker Compose · Git"],
-      ["learning", "CI/CD · Kubernetes"],
+      ["tooling", "Docker · GitHub Actions · Git"],
+      ["learning", "Kubernetes"],
     ],
   },
 };
@@ -69,8 +68,12 @@ export const NAV_LINKS = [
   { id: "contact", label: "Contact" },
 ].filter((link) => link.id !== "pipeline" || FEATURES.showPipeline);
 
-export const ABOUT =
-  "Application Support Engineer with 5+ years at Capgemini, currently providing L2.5 production support for TAMM, Abu Dhabi's government services platform. I resolve incidents end to end: root cause analysis with Kibana and Dynatrace, data fixes with SQL/PL-SQL, and coordination with development, API integration and network teams through change requests. I also build tools for my team: one cut service onboarding from about an hour to about 15 minutes, and another does incident impact analysis on log data. Now growing into DevOps/SRE: CI/CD, containers, monitoring and cloud.";
+// One string per paragraph (About.jsx renders each as its own <p>)
+export const ABOUT = [
+  "Software Engineer with 5.5+ years at Capgemini, working on TAMM, the Abu Dhabi Government's digital services platform (Department of Government Enablement), currently onsite in Abu Dhabi.",
+  "I build tools that remove manual work. I designed, built and rolled out two internal full-stack tools for my team; one cut service onboarding from 45–60 minutes to about 15 minutes per service.",
+  "I also handle L2.5 production and application support: incidents, root cause analysis and impact analysis across integrated government services. Production changes go through change requests. Now growing into DevOps/SRE with hands-on Docker, CI/CD and cloud practice.",
+];
 
 export const EXPERIENCE = [
   {
@@ -86,13 +89,13 @@ export const EXPERIENCE = [
         location: "Abu Dhabi, UAE",
         current: true,
         points: [
-          "Provide L2.5 application support for TAMM services, resolving incidents and keeping the platform stable.",
-          "Root cause analysis using Kibana, Dynatrace and code-level debugging; impact analysis on Dynatrace alerts.",
-          "Work with development, API integration and network teams to resolve integration issues.",
-          "Resolve data issue tickets with SQL and PL/SQL.",
-          "Guide and support the team onboarding new government services on Stage and Production; coordinate change tasks under change requests.",
-          "Built and rolled out a Service Onboarding Automation tool that cut onboarding from 45–60 minutes to about 15 minutes per service; trained the team to use it.",
-          "Built an Incident Impact Analysis Tool (Python, FastAPI, DuckDB, Grafana) to find outages and hidden failures in large volumes of log data and to prepare post-incident impact reports.",
+          "Designed, built and rolled out a Service Onboarding Automation tool (React, TypeScript, Node.js, PostgreSQL, Docker) that validates onboarding kits and generates the SQL with rollback scripts, cutting the effort from 45–60 minutes to about 15 minutes per service. Trained the team to use it.",
+          "Built an Incident Impact Analysis tool (Python, FastAPI, DuckDB, React, Grafana, Docker Compose) that detects outages and hidden failures in log data and produces post-incident impact reports.",
+          "Handle L2.5 production and application support for TAMM services: resolve incidents and keep the platform stable.",
+          "Perform root cause analysis using Kibana, Dynatrace and code-level debugging; run impact analysis on Dynatrace alerts.",
+          "Work with the development, API integration and network teams to resolve integration issues.",
+          "Resolve data issues with SQL and PL/SQL, including update queries for large datasets.",
+          "Guide the team onboarding new government services on Stage and Production; coordinate change tasks under change requests.",
         ],
       },
       {
@@ -119,7 +122,7 @@ export const EXPERIENCE = [
         dates: "Apr 2021 – Dec 2022",
         location: "Chennai, India",
         points: [
-          "Joined the TAMM support team handling L1/L2 incidents and log analysis.",
+          "Joined the TAMM L2.5 support team, handling incidents and log analysis.",
           "Worked on front-end tasks with React.js, HTML and CSS.",
           "Recognised as 'Top Performer' (2021) and received the 'Project Star' award (ADDA, Q4 2022).",
         ],
@@ -137,10 +140,10 @@ export const PROJECTS = [
     label: "work project",
     result: { icon: "Timer", text: "45–60 min → ~15 min per service" },
     summary:
-      "Onboarding a new service meant writing SQL by hand from an Excel kit: 45 to 60 minutes per service, and up to 1.5 hours for complex ones. I built a tool that does it in about 15 minutes.",
+      "I designed, built and rolled out a tool that validates onboarding kits and generates the SQL with rollback scripts, cutting the effort from 45–60 minutes to about 15 minutes per service.",
     highlights: [
       "Reads the approved onboarding kit (Excel) and validates it.",
-      "Writes to Stage through approved requests.",
+      "An engineer reviews the kit and the generated queries, then runs them on Stage through the tool.",
       "Generates Production SQL with rollback scripts for the DB team to run under a change request.",
       "Used by the L2 onboarding team for every request.",
     ],
@@ -151,7 +154,7 @@ export const PROJECTS = [
     label: "work project",
     result: { icon: "FileBarChart", text: "Post-incident impact reports" },
     summary:
-      "A local web app for incident impact analysis on log data. I use it to prepare post-incident impact reports for the team.",
+      "A tool that detects outages and hidden failures in log data and produces post-incident impact reports.",
     highlights: [
       "Stays fast and light on memory by processing large volumes of data in chunks.",
       "Detects outages and hidden failures (HTTP 200 with an error), and compares them with a normal period.",
@@ -187,7 +190,7 @@ export const PROJECTS = [
 export const PIPELINE = [
   { icon: "GitBranch", label: "01 · code", title: "Code", detail: "GitHub", done: true },
   { icon: "PlayCircle", label: "02 · ci", title: "CI", detail: "GitHub Actions: lint, build", done: true },
-  { icon: "Container", label: "03 · build", title: "Docker image", detail: "Containerised build", done: false },
+  { icon: "Container", label: "03 · build", title: "Docker image", detail: "nginx, non-root; built on every pull request", done: true },
   { icon: "Rocket", label: "04 · deploy", title: "Deploy", detail: "GitHub Pages, served through Cloudflare", done: true },
   { icon: "HeartPulse", label: "05 · monitor", title: "Monitor", detail: "UptimeRobot: checks every 5 minutes, email alerts", done: true },
 ];
@@ -195,7 +198,7 @@ export const PIPELINE = [
 export const SKILLS = [
   {
     icon: "Siren",
-    level: "daily · 5+ yrs",
+    level: "daily · 5.5+ yrs",
     title: "Incident Response & RCA",
     proof:
       "Resolve L2/L3 production incidents end to end and find root causes across app, API and data layers.",
@@ -208,7 +211,7 @@ export const SKILLS = [
   },
   {
     icon: "Activity",
-    level: "daily · 5+ yrs",
+    level: "daily · 5.5+ yrs",
     title: "Monitoring & Observability",
     proof:
       "Investigate production alerts and logs to find impact and cause before users escalate.",
@@ -217,20 +220,20 @@ export const SKILLS = [
   {
     icon: "Database",
     level: "hands-on",
-    title: "Data & Automation",
+    title: "Backend & Data",
     proof:
-      "Fix production data issues with SQL and build tools that analyse logs and remove manual work.",
+      "Designed and built two internal full-stack tools, and fix production data issues with SQL and PL/SQL.",
     tags: [
-      "SQL",
-      "PL/SQL",
+      "Python",
+      "FastAPI",
+      "Node.js / Express",
+      "React",
+      "TypeScript",
       "PostgreSQL",
       "SQL Server",
       "DuckDB",
-      "Python",
-      "FastAPI",
-      "React",
-      "TypeScript",
-      "Node.js / Express",
+      "SQL",
+      "PL/SQL",
     ],
   },
   {
@@ -238,21 +241,24 @@ export const SKILLS = [
     level: "hands-on · still learning",
     title: "DevOps & Cloud",
     proof:
-      "Package my tools with Docker Compose. Now learning CI/CD pipelines and Kubernetes.",
+      "Package my tools with Docker and Docker Compose, and run the CI/CD pipeline for this site with GitHub Actions. Now learning Kubernetes.",
     // A tag ending in "(learning)" renders that part in muted text (Skills.jsx)
     tags: [
       "Linux",
       "Git",
       "Docker",
       "Docker Compose",
-      "GitHub Actions (learning)",
+      "GitHub Actions",
       "Azure (AZ-900, AI-900)",
     ],
   },
 ];
 
-export const SKILLS_NOTE =
-  "Also use AI-assisted engineering tools daily: Claude Code, Microsoft Copilot.";
+// Slim strip under the skills grid: a label and the tools as tag pills
+export const SKILLS_NOTE = {
+  label: "AI coding tools",
+  tools: ["Claude Code", "Microsoft Copilot"],
+};
 
 // credentialUrl: paste the verification link; the "Verify" link stays hidden while empty.
 export const CERTIFICATIONS = [

@@ -1,0 +1,16 @@
+# Run the portfolio container locally: docker compose up -d
+services:
+  portfolio:
+    build: .
+    image: portfolio:local
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      # 127.0.0.1, not localhost: localhost can resolve to IPv6 (::1),
+      # and nginx here listens on IPv4 only.
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

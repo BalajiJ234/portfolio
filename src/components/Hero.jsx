@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { Activity, ArrowRight, Bot, Download, SearchCode } from "lucide-react";
+import { Activity, ArrowRight, Bot, Download, Wrench } from "lucide-react";
 import { HERO, SITE } from "../data/content";
 import { GitHubIcon, Icon, LinkedInIcon } from "./Icons";
 
-const CHIP_ICONS = { Activity, SearchCode, Bot };
+const CHIP_ICONS = { Activity, Bot, Wrench };
 
 // Show the resume button only if public/resume.pdf really exists
 function useResumeAvailable(href) {
