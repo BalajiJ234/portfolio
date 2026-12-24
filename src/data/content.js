@@ -192,8 +192,8 @@ export const PROJECTS = [
 export const PIPELINE = [
   { icon: "GitBranch", label: "01 · code", title: "Code", detail: "GitHub", done: true },
   { icon: "PlayCircle", label: "02 · ci", title: "CI", detail: "GitHub Actions: lint, build", done: true },
-  { icon: "Container", label: "03 · build", title: "Docker image", detail: "nginx, non-root; checked on every PR, pushed to ghcr.io on release", done: true },
-  { icon: "Rocket", label: "04 · deploy", title: "Deploy", detail: "GitHub Pages, served through Cloudflare", done: true },
+  { icon: "Container", label: "03 · build", title: "Docker image", detail: "GitHub Actions builds it on every PR, pushes to ghcr.io on release", done: true },
+  { icon: "Rocket", label: "04 · deploy", title: "Deploy", detail: "GitHub Actions → GitHub Pages, served through Cloudflare", done: true },
   { icon: "HeartPulse", label: "05 · monitor", title: "Monitor", detail: "UptimeRobot: checks every 5 minutes, email alerts", done: true },
 ];
 

@@ -77,8 +77,8 @@ The "Download resume" button shows only when `public/resume.pdf` exists.
 | --- | --- |
 | Code on GitHub | ✅ live |
 | CI: GitHub Actions (lint, build) | ✅ live |
-| Automatic deploy to GitHub Pages (behind Cloudflare) | ✅ live |
-| Docker image (nginx, non-root), checked on every PR, pushed to ghcr.io on release | ✅ live |
+| Automatic deploy to GitHub Pages by GitHub Actions (behind Cloudflare) | ✅ live |
+| Docker image (nginx, non-root), built by GitHub Actions on every PR, pushed to ghcr.io on release | ✅ live |
 | Uptime monitoring (UptimeRobot) | ✅ live |
 
 ## Security
