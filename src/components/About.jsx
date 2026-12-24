@@ -10,7 +10,11 @@ function About() {
         <h2 id="about-title" className="section-title">
           About me
         </h2>
-        <p className="about-text">{ABOUT}</p>
+        {ABOUT.map((paragraph) => (
+          <p key={paragraph} className="about-text">
+            {paragraph}
+          </p>
+        ))}
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 # balaji-dev.in — personal portfolio
 
-One-page portfolio for an Application Support Engineer growing into DevOps/SRE.
+One-page portfolio for a Software Engineer growing into DevOps/SRE.
 The repo doubles as hands-on DevOps practice: Git, CI/CD, deploy and monitoring.
 
 ## Stack
