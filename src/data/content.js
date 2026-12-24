@@ -40,7 +40,7 @@ export const HERO = {
     lines: [
       ["role", "Software Engineer · L2.5 support"],
       ["experience", "5.5+ years"],
-      ["platform", "government digital services"],
+      ["platform", "TAMM · Abu Dhabi Government"],
       ["monitoring", "Dynatrace · Kibana · Grafana"],
       ["data", "SQL · PL/SQL · Python"],
       ["tooling", "Docker · Compose · Git"],
