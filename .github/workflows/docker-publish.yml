@@ -1,0 +1,71 @@
+# Separate from deploy.yml: when a release is published, build the Docker
+# image and push it to GitHub Container Registry (ghcr.io).
+# The live site still deploys from deploy.yml (GitHub Pages); this only
+# stores a versioned image that can run anywhere.
+name: Publish Docker image
+
+on:
+  release:
+    types: [published]
+
+# packages: write lets the built-in GITHUB_TOKEN push to ghcr.io.
+# No personal token or other secret is needed.
+permissions:
+  contents: read
+  packages: write
+
+# Only one publish at a time; a newer release does not cancel an older one.
+concurrency:
+  group: docker-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      # ghcr.io names must be lowercase (the owner here is BalajiJ234)
+      IMAGE: ghcr.io/balajij234/portfolio
+      VERSION: ${{ github.event.release.tag_name }}
+    steps:
+      # Same pinned checkout action as deploy.yml. No token kept on disk.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Log in with the job's short-lived token (passed on stdin, never printed).
+      - name: Log in to ghcr.io
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+        run: echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+
+      # Two tags: the release version (v1.3.2) and "latest".
+      # The source label links the package to this repository on GitHub.
+      - name: Build image
+        run: |
+          docker build \
+            --tag "$IMAGE:$VERSION" \
+            --tag "$IMAGE:latest" \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            --label "org.opencontainers.image.revision=${{ github.sha }}" \
+            .
+
+      - name: Push image
+        run: |
+          docker push "$IMAGE:$VERSION"
+          docker push "$IMAGE:latest"
+
+      # Size and tags in the log, plus a pull command in the run summary.
+      - name: Summary
+        run: |
+          docker image ls "$IMAGE"
+          echo "Pushed \`$IMAGE:$VERSION\` and \`$IMAGE:latest\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`docker pull $IMAGE:$VERSION\`" >> "$GITHUB_STEP_SUMMARY"
+
+      # Remove the stored login from the runner.
+      - name: Log out
+        if: always()
+        run: docker logout ghcr.io

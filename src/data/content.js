@@ -192,10 +192,23 @@ export const PROJECTS = [
 export const PIPELINE = [
   { icon: "GitBranch", label: "01 · code", title: "Code", detail: "GitHub", done: true },
   { icon: "PlayCircle", label: "02 · ci", title: "CI", detail: "GitHub Actions: lint, build", done: true },
-  { icon: "Container", label: "03 · build", title: "Docker image", detail: "nginx, non-root; built on every pull request", done: true },
-  { icon: "Rocket", label: "04 · deploy", title: "Deploy", detail: "GitHub Pages, served through Cloudflare", done: true },
+  { icon: "Container", label: "03 · build", title: "Docker image", detail: "GitHub Actions builds it on every PR, pushes to ghcr.io on release", done: true },
+  { icon: "Rocket", label: "04 · deploy", title: "Deploy", detail: "GitHub Actions → GitHub Pages, served through Cloudflare", done: true },
   { icon: "HeartPulse", label: "05 · monitor", title: "Monitor", detail: "UptimeRobot: checks every 5 minutes, email alerts", done: true },
 ];
+
+// Pipeline puzzle: the cards shuffle and the visitor puts them back in order
+export const PIPELINE_GAME = {
+  start: "Play: put the pipeline in order",
+  hint: "Tap two cards to swap them, or drag one onto another.",
+  hiddenLabel: "?? · ????",
+  status: (inPlace, total, moves) =>
+    `${inPlace} / ${total} in place · ${moves} ${moves === 1 ? "move" : "moves"}`,
+  won: (moves) => `Pipeline fixed in ${moves} ${moves === 1 ? "move" : "moves"} ✓`,
+  again: "Play again",
+  exit: "Show the answer",
+  close: "Close",
+};
 
 export const SKILLS = [
   {

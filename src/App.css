@@ -1274,6 +1274,142 @@ button.hero-photo-btn {
   }
 }
 
+/* ---------- Pipeline puzzle ---------- */
+.pipeline-game {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 24px;
+}
+
+.btn-small {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-ghost {
+  background: transparent;
+}
+
+.pipeline-game-status {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.pipeline-game-hint {
+  margin: 0;
+  flex-basis: 100%;
+  order: 3;
+  font-size: 0.85rem;
+}
+
+.pipeline-game-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* while playing: no run line or glow, cards are buttons */
+.pipeline[data-game="play"]::after {
+  animation: none;
+  transform: scale(0);
+}
+
+/* beats the ".is-visible .step.is-live::before" glow from the normal view */
+.pipeline[data-game="play"] .step.is-live::before,
+.pipeline[data-game="play"] .step.is-soon::before {
+  animation: none;
+  opacity: 0;
+}
+
+.pipeline[data-game="play"] .step {
+  cursor: grab;
+  user-select: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pipeline[data-game="play"] .step:active {
+  cursor: grabbing;
+}
+
+.pipeline .step.is-right {
+  border-color: var(--success);
+}
+
+.pipeline .step.is-wrong {
+  border-color: var(--danger);
+  border-style: dashed;
+}
+
+.step.is-picked {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 2px var(--accent), 0 12px 24px -12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.step-mark {
+  margin-left: auto;
+}
+
+.step.is-right .step-mark {
+  color: var(--success);
+}
+
+.step.is-wrong .step-mark {
+  color: var(--danger);
+}
+
+/* solved: the run line and the step glow play again */
+.pipeline[data-game="won"]::after {
+  animation: pipe-fill-y calc(var(--steps, 5) * 180ms) ease-out forwards;
+}
+
+.pipeline[data-game="won"] .step.is-live::before {
+  animation: step-won 0.4s ease-out forwards;
+  animation-delay: calc(var(--i) * 180ms);
+}
+
+@keyframes step-won {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 900px) {
+  .pipeline[data-game="won"]::after {
+    animation-name: pipe-fill-x;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipeline[data-game="play"] .step,
+  .step.is-picked {
+    transition: none;
+    transform: none;
+  }
+
+  .pipeline[data-game="won"]::after {
+    animation: none;
+    transform: none;
+  }
+
+  .pipeline[data-game="won"] .step.is-live::before {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 .pipeline-note {
   display: flex;
   flex-wrap: wrap;

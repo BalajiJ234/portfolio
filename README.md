@@ -43,7 +43,16 @@ docker compose down            # stop and remove
 ```
 
 A separate workflow ([`.github/workflows/docker-build.yml`](.github/workflows/docker-build.yml))
-builds the image on every pull request to `main`. It does not push the image anywhere.
+builds the image on every pull request to `main` (no push).
+
+When a release is published, [`.github/workflows/docker-publish.yml`](.github/workflows/docker-publish.yml)
+builds the image and pushes it to GitHub Container Registry, tagged with the
+release version and `latest`. The live site still deploys to GitHub Pages.
+
+```bash
+docker pull ghcr.io/balajij234/portfolio:latest
+docker run -d --name portfolio -p 8080:8080 ghcr.io/balajij234/portfolio:latest
+```
 
 ## Editing content
 
@@ -68,8 +77,8 @@ The "Download resume" button shows only when `public/resume.pdf` exists.
 | --- | --- |
 | Code on GitHub | ✅ live |
 | CI: GitHub Actions (lint, build) | ✅ live |
-| Automatic deploy to GitHub Pages (behind Cloudflare) | ✅ live |
-| Docker image (nginx, non-root), built on every pull request | ✅ live |
+| Automatic deploy to GitHub Pages by GitHub Actions (behind Cloudflare) | ✅ live |
+| Docker image (nginx, non-root), built by GitHub Actions on every PR, pushed to ghcr.io on release | ✅ live |
 | Uptime monitoring (UptimeRobot) | ✅ live |
 
 ## Security
