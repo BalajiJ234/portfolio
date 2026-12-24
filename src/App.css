@@ -696,6 +696,17 @@
   background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--border);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Hovered pill picks up the accent colour (cyan in dark, teal in light) */
+.tag-plain:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 
 .tag-note {
