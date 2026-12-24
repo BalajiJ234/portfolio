@@ -63,7 +63,16 @@ function Skills() {
           ))}
         </div>
 
-        <p className="skills-note muted reveal">{SKILLS_NOTE}</p>
+        <div className="card skills-note reveal">
+          <p className="meta skills-note-label">{SKILLS_NOTE.label}</p>
+          <ul className="tags" aria-label={SKILLS_NOTE.label}>
+            {SKILLS_NOTE.tools.map((tool) => (
+              <li key={tool} className="tag tag-plain">
+                {tool}
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="certs reveal">
           <SectionLabel icon={Award}>certifications</SectionLabel>

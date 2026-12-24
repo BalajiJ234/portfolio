@@ -254,7 +254,11 @@ export const SKILLS = [
   },
 ];
 
-export const SKILLS_NOTE = "AI coding tools: Claude Code, Microsoft Copilot";
+// Slim strip under the skills grid: a label and the tools as tag pills
+export const SKILLS_NOTE = {
+  label: "AI coding tools",
+  tools: ["Claude Code", "Microsoft Copilot"],
+};
 
 // credentialUrl: paste the verification link; the "Verify" link stays hidden while empty.
 export const CERTIFICATIONS = [
