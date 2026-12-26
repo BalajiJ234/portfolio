@@ -102,7 +102,7 @@ jobs:
             "set -e",
             "docker pull \($image)",
             "docker rm -f portfolio || true",
-            "docker run -d --name portfolio -p --network web --restart unless-stopped \($image)",
+            "docker run -d --name portfolio --network web --restart unless-stopped \($image)",
             "curl -fsS -o /dev/null --retry 5 --retry-delay 2 --retry-all-errors https://aws.balaji-dev.in"
           ]}')
 
