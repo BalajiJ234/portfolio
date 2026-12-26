@@ -1,7 +1,7 @@
 # Separate from deploy.yml: when a release is published, build the Docker
-# image and push it to GitHub Container Registry (ghcr.io).
-# The live site still deploys from deploy.yml (GitHub Pages); this only
-# stores a versioned image that can run anywhere.
+# image, push it to GitHub Container Registry (ghcr.io), then run that same
+# image on the AWS EC2 server.
+# The live site still deploys from deploy.yml (GitHub Pages).
 name: Publish Docker image
 
 on:
@@ -69,3 +69,53 @@ jobs:
       - name: Log out
         if: always()
         run: docker logout ghcr.io
+
+  # Runs only after the image is pushed. No SSH and no stored AWS key:
+  # GitHub proves its identity to AWS (OIDC) and gets temporary access.
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    # The AWS role trusts only this repository + this environment.
+    environment: aws-ec2
+    # Replaces the permissions above for this job: only ask for an OIDC token.
+    permissions:
+      id-token: write
+    env:
+      IMAGE: ghcr.io/balajij234/portfolio
+      VERSION: ${{ github.event.release.tag_name }}
+      INSTANCE_ID: ${{ vars.INSTANCE_ID }}
+    steps:
+      - name: Get temporary AWS credentials
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      # Pull first, so a failed download leaves the old site running.
+      # curl at the end checks that the new container really answers.
+      - name: Deploy on the server
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Bad version: $VERSION"; exit 1; }
+
+          PARAMS=$(jq -nc --arg image "$IMAGE:$VERSION" '{commands: [
+            "set -e",
+            "docker pull \($image)",
+            "docker rm -f portfolio || true",
+            "docker run -d --name portfolio -p 80:8080 --restart unless-stopped \($image)",
+            "curl -fsS -o /dev/null --retry 5 --retry-delay 2 --retry-all-errors http://localhost"
+          ]}')
+
+          COMMAND_ID=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name AWS-RunShellScript \
+            --parameters "$PARAMS" \
+            --query Command.CommandId --output text)
+
+          sleep 5
+          aws ssm wait command-executed --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" || true
+
+          # Show the server's output; fail this job if the command failed.
+          aws ssm get-command-invocation --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" \
+            --query '[Status,StandardOutputContent,StandardErrorContent]' --output text | tee result.txt
+          grep -q '^Success' result.txt
