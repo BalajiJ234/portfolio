@@ -102,8 +102,8 @@ jobs:
             "set -e",
             "docker pull \($image)",
             "docker rm -f portfolio || true",
-            "docker run -d --name portfolio -p 80:8080 --restart unless-stopped \($image)",
-            "curl -fsS -o /dev/null --retry 5 --retry-delay 2 --retry-all-errors http://localhost"
+            "docker run -d --name portfolio --network web --restart unless-stopped \($image)",
+            "curl -fsS -o /dev/null --retry 5 --retry-delay 2 --retry-all-errors https://aws.balaji-dev.in"
           ]}')
 
           COMMAND_ID=$(aws ssm send-command \
